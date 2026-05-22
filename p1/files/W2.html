@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ใบงาน 1.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Mitr',sans-serif;background:#e8f5ff;min-height:100vh;overflow-x:hidden;touch-action:pan-y}
+
+/* SKY */
+.sky{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#5bb8f5 0%,#a8dcf5 40%,#d4f0ff 70%,#c8eeaa 100%);pointer-events:none}
+.cloud{position:absolute;background:#fff;opacity:.92}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cl1{width:140px;height:46px;border-radius:50px;top:6%;left:3%;animation:dr 22s ease-in-out infinite}
+.cl1::before{width:80px;height:70px;top:-34px;left:18px}
+.cl1::after{width:60px;height:52px;top:-26px;left:68px}
+.cl2{width:110px;height:38px;border-radius:50px;top:12%;left:54%;animation:dr 28s ease-in-out infinite 6s}
+.cl2::before{width:65px;height:56px;top:-28px;left:14px}
+.cl2::after{width:48px;height:42px;top:-20px;left:58px}
+.cl3{width:90px;height:32px;border-radius:50px;top:4%;left:78%;animation:dr 20s ease-in-out infinite 12s}
+.cl3::before{width:54px;height:48px;top:-24px;left:10px}
+@keyframes dr{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+
+/* GROUND STRIP for robot */
+.ground-strip{position:relative;background:linear-gradient(180deg,#88c845,#5faa22);height:50px;border-radius:16px;margin:0 0 14px;overflow:hidden;z-index:2}
+.ground-strip::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(255,255,255,.08) 30px,rgba(255,255,255,.08) 31px)}
+
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:14px 12px 100px}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:22px;padding:14px 18px 12px;margin-bottom:14px;box-shadow:0 6px 20px rgba(124,58,237,.4);text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'🤖';position:absolute;font-size:64px;opacity:.13;left:-8px;bottom:-10px}
+.hdr::after{content:'🧹';position:absolute;font-size:56px;opacity:.13;right:-4px;bottom:-6px}
+.hdr .badge{display:inline-block;background:rgba(255,255,255,.9);color:#6d28d9;font-size:11px;font-weight:600;padding:2px 12px;border-radius:20px;margin-bottom:5px}
+.hdr h1{font-size:20px;font-weight:600;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.hdr p{font-size:12px;color:rgba(255,255,255,.9);margin-top:2px}
+
+/* ROBOT SCENE */
+.scene{background:linear-gradient(180deg,#d4f0ff,#b8e8ff);border-radius:20px;padding:14px 10px 0;margin-bottom:14px;position:relative;overflow:hidden;min-height:180px}
+.scene-title{text-align:center;font-size:13px;font-weight:600;color:#2c4a6e;margin-bottom:10px;opacity:.8}
+.scene-chars{display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:0}
+.char-label{display:inline-block;font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:4px;text-align:center}
+.char-label.robot{background:#7c3aed;color:#fff}
+.char-label.vacuum{background:#0ea5e9;color:#fff}
+
+/* PICKER */
+.picker{background:#fff;border-radius:18px;padding:11px 14px 9px;margin-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+.picker-title{font-size:12px;color:#666;margin-bottom:8px;text-align:center;font-weight:500}
+.picker-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cbtn{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s;position:relative;flex-shrink:0}
+.cbtn.on{border-color:#222;transform:scale(1.18)}
+.cbtn.on::after{content:'✏️';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.erb{background:#f0f0f0;border:2px solid #ccc;border-radius:14px;padding:7px 14px;font-size:12px;font-family:'Mitr',sans-serif;cursor:pointer;color:#555;transition:all .15s}
+.erb.on{background:#444;color:#fff;border-color:#222}
+.size-row{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:7px}
+.slab{font-size:11px;color:#999}
+.sbtn{border-radius:50%;background:#e0e0e0;border:none;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.sbtn.on{background:#7c3aed}
+.cur-info{text-align:center;font-size:11px;color:#888;margin-top:6px}
+.cur-info span{background:#7c3aed;color:#fff;padding:2px 10px;border-radius:20px;font-size:11px}
+
+/* INSTR */
+.instr{background:#fff;border:2.5px dashed #a855f7;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#555;line-height:1.65;text-align:center}
+.instr strong{color:#7c3aed}
+
+/* BALLOONS */
+.balloons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.bal-item{display:flex;flex-direction:column;align-items:center}
+.bal-item:nth-child(1){animation:bfl 3.8s ease-in-out infinite}
+.bal-item:nth-child(2){animation:bfl2 4.4s ease-in-out infinite .7s}
+.bal-item:nth-child(3){animation:bfl 4.1s ease-in-out infinite 1.4s}
+.bal-item:nth-child(4){animation:bfl2 3.6s ease-in-out infinite .4s}
+.bal-item:nth-child(5){animation:bfl 4.6s ease-in-out infinite 1s}
+@keyframes bfl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes bfl2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+.bal-wrap{position:relative;cursor:crosshair;touch-action:none}
+.bal-canvas{display:block;border-radius:50%}
+.bal-label{font-size:12px;font-weight:600;color:#333;margin-top:3px;text-align:center;line-height:1.3}
+.bal-clear{background:none;border:none;font-size:10px;color:#bbb;cursor:pointer;font-family:'Mitr',sans-serif;margin-top:1px}
+.bal-clear:hover{color:#e00}
+.bal-badge{display:none;position:absolute;top:0;right:0;width:26px;height:26px;border-radius:50%;font-size:14px;align-items:center;justify-content:center;font-weight:700;pointer-events:none;z-index:5}
+.bal-badge.show{display:flex;animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+
+/* BTN */
+.btn-row{display:flex;gap:10px;margin-bottom:12px}
+.bchk{flex:2;padding:13px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-size:16px;font-weight:600;font-family:'Mitr',sans-serif;border:none;border-radius:18px;cursor:pointer;box-shadow:0 5px 18px rgba(124,58,237,.4);transition:transform .15s}
+.bchk:active{transform:scale(.97)}
+.brst{flex:1;padding:13px;background:#fff;color:#888;font-size:13px;font-weight:500;font-family:'Mitr',sans-serif;border:2px solid #e0e0e0;border-radius:18px;cursor:pointer}
+.brst:active{background:#f5f5f5}
+
+/* RESULT */
+.result{background:#fff;border-radius:20px;padding:18px;text-align:center;display:none;box-shadow:0 6px 24px rgba(0,0,0,.12);margin-bottom:10px}
+.result.show{display:block;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+.r-stars{font-size:34px;letter-spacing:6px;margin:6px 0}
+.r-score{font-size:46px;font-weight:600;margin:4px 0}
+.r-msg{font-size:14px;color:#555;line-height:1.6}
+.r-detail{margin-top:10px;font-size:12px;color:#666;background:#f9f9f9;border-radius:10px;padding:10px;line-height:1.7}
+
+.cfp{position:fixed;pointer-events:none;z-index:9999;animation:cff linear forwards}
+@keyframes cff{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(900deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes vacMove{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(120px) scaleX(1)}50%{transform:translateX(120px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes robotWalk{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}
+@keyframes armSwing{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes armSwing2{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes legSwing2{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+@keyframes eyeBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes vacSpin{to{transform:rotate(360deg)}}
+</style>
+<style>
+.back-btn{position:fixed;top:12px;left:12px;z-index:9999;background:rgba(255,255,255,.92);border:none;border-radius:14px;padding:7px 14px;font-size:13px;font-family:"Mitr",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);color:#333;text-decoration:none;display:flex;align-items:center;gap:5px;font-weight:500}
+.back-btn:hover{background:#fff}
+</style>
+</head>
+<body>
+<a class="back-btn" href="?page=menu">&#8592; หน้าหลัก</a>
+
+<div class="sky">
+  <div class="cloud cl1"></div>
+  <div class="cloud cl2"></div>
+  <div class="cloud cl3"></div>
+</div>
+<div class="wrap">
+  <div class="hdr">
+    <div class="badge">ใบกิจกรรมที่ 1.2</div>
+    <h1>🤖 เปรียบเทียบความแตกต่าง</h1>
+    <p>วิทยาการคำนวณ ชั้น ป.1</p>
+  </div>
+
+  <!-- ROBOT SCENE -->
+  <div class="scene">
+    <div class="scene-title">สังเกตหุ่นยนต์ทั้งสองตัว</div>
+    <div class="scene-chars">
+      <!-- HUMANOID ROBOT -->
+      <div style="text-align:center">
+        <div class="char-label robot">หุ่นยนต์เลียนแบบมนุษย์</div><br>
+        <svg width="90" height="150" viewBox="0 0 90 150" style="animation:robotWalk 3s ease-in-out infinite;display:block;margin:0 auto">
+          <!-- head -->
+          <rect x="22" y="4" width="46" height="38" rx="10" fill="#b0bec5"/>
+          <rect x="25" y="7" width="40" height="32" rx="8" fill="#cfd8dc"/>
+          <!-- antenna -->
+          <line x1="45" y1="4" x2="45" y2="-4" stroke="#90a4ae" stroke-width="2.5"/>
+          <circle cx="45" cy="-4" r="3.5" fill="#ef5350" style="animation:blink .8s ease-in-out infinite"/>
+          <!-- eyes -->
+          <rect x="28" y="14" width="14" height="10" rx="3" fill="#263238"/>
+          <rect x="48" y="14" width="14" height="10" rx="3" fill="#263238"/>
+          <rect x="30" y="15" width="10" height="8" rx="2" fill="#29b6f6" style="animation:eyeBlink 4s ease-in-out infinite"/>
+          <rect x="50" y="15" width="10" height="8" rx="2" fill="#29b6f6" style="animation:eyeBlink 4s ease-in-out infinite .2s"/>
+          <circle cx="35" cy="19" r="2.5" fill="#0288d1"/>
+          <circle cx="55" cy="19" r="2.5" fill="#0288d1"/>
+          <circle cx="36" cy="18" r="1" fill="#fff"/>
+          <circle cx="56" cy="18" r="1" fill="#fff"/>
+          <!-- mouth panel -->
+          <rect x="28" y="30" width="34" height="8" rx="3" fill="#263238"/>
+          <rect x="30" y="32" width="6" height="4" rx="1" fill="#4caf50" style="animation:blink 1.2s step-end infinite"/>
+          <rect x="38" y="32" width="6" height="4" rx="1" fill="#4caf50" style="animation:blink 1.2s step-end infinite .3s"/>
+          <rect x="46" y="32" width="6" height="4" rx="1" fill="#ef5350" style="animation:blink 1.2s step-end infinite .6s"/>
+          <!-- neck -->
+          <rect x="37" y="42" width="16" height="8" rx="4" fill="#90a4ae"/>
+          <!-- torso -->
+          <rect x="16" y="50" width="58" height="46" rx="10" fill="#b0bec5"/>
+          <rect x="20" y="53" width="50" height="40" rx="8" fill="#cfd8dc"/>
+          <!-- chest panel -->
+          <rect x="26" y="58" width="38" height="28" rx="6" fill="#263238"/>
+          <circle cx="35" cy="67" r="5" fill="#29b6f6" opacity=".8"/>
+          <circle cx="45" cy="67" r="5" fill="#4caf50" opacity=".8"/>
+          <circle cx="55" cy="67" r="5" fill="#ef5350" opacity=".8"/>
+          <rect x="30" y="76" width="30" height="4" rx="2" fill="#455a64"/>
+          <!-- left arm -->
+          <g style="transform-origin:16px 55px;animation:armSwing 1s ease-in-out infinite">
+            <rect x="4" y="50" width="14" height="36" rx="7" fill="#b0bec5"/>
+            <rect x="6" y="52" width="10" height="30" rx="5" fill="#cfd8dc"/>
+            <rect x="4" y="84" width="14" height="12" rx="6" fill="#90a4ae"/>
+          </g>
+          <!-- right arm -->
+          <g style="transform-origin:74px 55px;animation:armSwing2 1s ease-in-out infinite">
+            <rect x="72" y="50" width="14" height="36" rx="7" fill="#b0bec5"/>
+            <rect x="74" y="52" width="10" height="30" rx="5" fill="#cfd8dc"/>
+            <rect x="72" y="84" width="14" height="12" rx="6" fill="#90a4ae"/>
+          </g>
+          <!-- hips -->
+          <rect x="20" y="94" width="50" height="12" rx="6" fill="#90a4ae"/>
+          <!-- left leg -->
+          <g style="transform-origin:32px 106px;animation:legSwing 1s ease-in-out infinite">
+            <rect x="22" y="104" width="20" height="36" rx="8" fill="#b0bec5"/>
+            <rect x="24" y="106" width="16" height="30" rx="6" fill="#cfd8dc"/>
+            <!-- foot -->
+            <rect x="18" y="136" width="28" height="12" rx="6" fill="#78909c"/>
+          </g>
+          <!-- right leg -->
+          <g style="transform-origin:58px 106px;animation:legSwing2 1s ease-in-out infinite">
+            <rect x="48" y="104" width="20" height="36" rx="8" fill="#b0bec5"/>
+            <rect x="50" y="106" width="16" height="30" rx="6" fill="#cfd8dc"/>
+            <rect x="44" y="136" width="28" height="12" rx="6" fill="#78909c"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- VS -->
+      <div style="align-self:center;text-align:center">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ff4e8b,#ff8c42);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;box-shadow:0 4px 12px rgba(255,78,139,.4);animation:pop 2s ease-in-out infinite;margin:0 auto">VS</div>
+      </div>
+
+      <!-- VACUUM ROBOT -->
+      <div style="text-align:center">
+        <div class="char-label vacuum">หุ่นยนต์ดูดฝุ่น</div><br>
+        <svg width="110" height="80" viewBox="0 0 110 80" style="display:block;margin:0 auto;animation:vacMove 5s ease-in-out infinite">
+          <!-- body disc -->
+          <ellipse cx="55" cy="44" rx="46" ry="28" fill="#37474f"/>
+          <ellipse cx="55" cy="42" rx="44" ry="26" fill="#546e7a"/>
+          <!-- top panel -->
+          <ellipse cx="55" cy="38" rx="34" ry="20" fill="#455a64"/>
+          <!-- bumper strip -->
+          <ellipse cx="55" cy="44" rx="46" ry="28" fill="none" stroke="#0288d1" stroke-width="3" opacity=".6"/>
+          <!-- center hub -->
+          <circle cx="55" cy="38" r="12" fill="#263238"/>
+          <circle cx="55" cy="38" r="9" fill="#37474f"/>
+          <!-- spinning brush indicator -->
+          <g style="transform-origin:55px 38px;animation:vacSpin 1s linear infinite">
+            <line x1="55" y1="29" x2="55" y2="47" stroke="#29b6f6" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+            <line x1="46" y1="38" x2="64" y2="38" stroke="#29b6f6" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+            <line x1="49" y1="31" x2="61" y2="45" stroke="#4caf50" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <line x1="61" y1="31" x2="49" y2="45" stroke="#4caf50" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          </g>
+          <!-- sensor eye -->
+          <circle cx="55" cy="38" r="4" fill="#29b6f6" style="animation:blink .6s ease-in-out infinite"/>
+          <!-- status lights -->
+          <circle cx="30" cy="32" r="4" fill="#4caf50" style="animation:blink 1.4s ease-in-out infinite"/>
+          <circle cx="80" cy="32" r="4" fill="#4caf50" style="animation:blink 1.4s ease-in-out infinite .5s"/>
+          <!-- left wheel -->
+          <ellipse cx="14" cy="52" rx="8" ry="14" fill="#263238" style="transform-origin:14px 52px;animation:vacSpin .8s linear infinite"/>
+          <ellipse cx="14" cy="52" rx="4" ry="8" fill="#455a64" style="transform-origin:14px 52px;animation:vacSpin .8s linear infinite"/>
+          <!-- right wheel -->
+          <ellipse cx="96" cy="52" rx="8" ry="14" fill="#263238" style="transform-origin:96px 52px;animation:vacSpin .8s linear infinite"/>
+          <ellipse cx="96" cy="52" rx="4" ry="8" fill="#455a64" style="transform-origin:96px 52px;animation:vacSpin .8s linear infinite"/>
+          <!-- dust trail -->
+          <circle cx="8" cy="68" r="4" fill="#b0bec5" opacity=".4" style="animation:blink .5s ease-in-out infinite"/>
+          <circle cx="18" cy="72" r="3" fill="#b0bec5" opacity=".3" style="animation:blink .5s ease-in-out infinite .15s"/>
+          <circle cx="3" cy="74" r="2.5" fill="#b0bec5" opacity=".25" style="animation:blink .5s ease-in-out infinite .3s"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- PICKER -->
+  <div class="picker">
+    <div class="picker-title">✏️ เลือกสี แล้วระบายบนลูกโป่ง!</div>
+    <div class="picker-row" id="colorBtns"></div>
+    <div class="size-row">
+      <span class="slab">ขนาดปากกา:</span>
+      <button class="sbtn on" id="sz_s" style="width:20px;height:20px" onclick="setSize(8,'s')"></button>
+      <button class="sbtn" id="sz_m" style="width:26px;height:26px" onclick="setSize(16,'m')"></button>
+      <button class="sbtn" id="sz_l" style="width:34px;height:34px" onclick="setSize(26,'l')"></button>
+    </div>
+    <div class="cur-info" id="curInfo"><span>✏️ สีเขียว</span></div>
+  </div>
+
+  <div class="instr">
+    🖌️ <strong>คำชี้แจง:</strong> ระบาย <strong style="color:#22c55e">สีเขียว</strong> = เหมือนกัน<br>
+    ระบาย <strong style="color:#ef4444">สีแดง</strong> = ต่างกัน บนลูกโป่งแต่ละใบ
+  </div>
+
+  <div class="balloons" id="balloonGrid"></div>
+
+  <div class="btn-row">
+    <button class="bchk" onclick="checkAnswer()">✅ ตรวจคำตอบ</button>
+    <button class="brst" onclick="resetAll()">🔄 ล้างใหม่</button>
+  </div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+// ── COLORS ──
+var COLORS=[
+  {hex:'#22c55e',name:'เขียว (เหมือนกัน)'},
+  {hex:'#ef4444',name:'แดง (ต่างกัน)'},
+  {hex:'#f59e0b',name:'เหลือง'},
+  {hex:'#3b82f6',name:'ฟ้า'},
+  {hex:'#ec4899',name:'ชมพู'},
+  {hex:'#a855f7',name:'ม่วง'},
+];
+var curColor='#22c55e', curName='เขียว (เหมือนกัน)', brushSize=8, isEraser=false;
+
+function buildPicker(){
+  var cb=document.getElementById('colorBtns');
+  COLORS.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.className='cbtn'+(i===0?' on':'');
+    b.style.background=c.hex;
+    b.title=c.name;
+    b.onclick=function(){
+      curColor=c.hex; curName=c.name; isEraser=false;
+      document.querySelectorAll('.cbtn').forEach(function(x){x.classList.remove('on')});
+      document.querySelector('.erb').classList.remove('on');
+      b.classList.add('on');
+      document.getElementById('curInfo').innerHTML='<span>✏️ '+c.name+'</span>';
+    };
+    cb.appendChild(b);
+  });
+  var er=document.createElement('button');
+  er.className='erb'; er.textContent='🧹 ลบ';
+  er.onclick=function(){
+    isEraser=true;
+    document.querySelectorAll('.cbtn').forEach(function(x){x.classList.remove('on')});
+    er.classList.add('on');
+    document.getElementById('curInfo').innerHTML='<span>🧹 ยางลบ</span>';
+  };
+  cb.appendChild(er);
+}
+
+function setSize(sz,id){
+  brushSize=sz;
+  ['s','m','l'].forEach(function(s){document.getElementById('sz_'+s).classList.remove('on')});
+  document.getElementById('sz_'+id).classList.add('on');
+}
+
+// ── BALLOON DATA ──
+// correct: true = same (green), false = different (red)
+var balloons=[
+  {id:'b0', label:'เคลื่อนที่ได้', correct:true,
+   drawIcon:function(ctx,cx,cy){
+     // moving arrows icon
+     ctx.strokeStyle='#333'; ctx.lineWidth=2.5; ctx.lineCap='round';
+     ctx.beginPath(); ctx.moveTo(cx-18,cy); ctx.lineTo(cx+18,cy); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx+10,cy-7); ctx.lineTo(cx+18,cy); ctx.lineTo(cx+10,cy+7); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx-10,cy-7); ctx.lineTo(cx-18,cy); ctx.lineTo(cx-10,cy+7); ctx.stroke();
+   }
+  },
+  {id:'b1', label:'มีล้อ', correct:false,
+   drawIcon:function(ctx,cx,cy){
+     // wheel with spokes
+     ctx.strokeStyle='#333'; ctx.lineWidth=2.5;
+     ctx.beginPath(); ctx.arc(cx,cy,16,0,Math.PI*2); ctx.stroke();
+     ctx.beginPath(); ctx.arc(cx,cy,5,0,Math.PI*2); ctx.fillStyle='#555'; ctx.fill();
+     for(var a=0;a<360;a+=60){
+       var r=a*Math.PI/180;
+       ctx.beginPath();
+       ctx.moveTo(cx+Math.cos(r)*6, cy+Math.sin(r)*6);
+       ctx.lineTo(cx+Math.cos(r)*14, cy+Math.sin(r)*14);
+       ctx.stroke();
+     }
+   }
+  },
+  {id:'b2', label:'รูปร่างคล้ายมนุษย์', correct:false,
+   drawIcon:function(ctx,cx,cy){
+     // stick figure
+     ctx.strokeStyle='#333'; ctx.lineWidth=2.5; ctx.lineCap='round';
+     ctx.beginPath(); ctx.arc(cx,cy-14,7,0,Math.PI*2); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx,cy-7); ctx.lineTo(cx,cy+8); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx-12,cy-2); ctx.lineTo(cx+12,cy-2); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx,cy+8); ctx.lineTo(cx-8,cy+18); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx,cy+8); ctx.lineTo(cx+8,cy+18); ctx.stroke();
+   }
+  },
+  {id:'b3', label:'มีแขน', correct:false,
+   drawIcon:function(ctx,cx,cy){
+     // arm with hand
+     ctx.strokeStyle='#333'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round';
+     ctx.beginPath();
+     ctx.moveTo(cx-14,cy); ctx.lineTo(cx,cy-6); ctx.lineTo(cx+14,cy); ctx.stroke();
+     // hand fingers
+     for(var i=-1;i<=1;i++){
+       ctx.beginPath();
+       ctx.moveTo(cx+14,cy); ctx.lineTo(cx+18+i*3,cy-8); ctx.stroke();
+     }
+     ctx.beginPath(); ctx.moveTo(cx+14,cy); ctx.lineTo(cx+20,cy+2); ctx.stroke();
+   }
+  },
+  {id:'b4', label:'บินไม่ได้', correct:true,
+   drawIcon:function(ctx,cx,cy){
+     // bird/plane crossed out
+     ctx.strokeStyle='#333'; ctx.lineWidth=2.5; ctx.lineCap='round';
+     // airplane simple
+     ctx.beginPath();
+     ctx.moveTo(cx,cy-12); ctx.lineTo(cx+10,cy+4); ctx.lineTo(cx,cy+1); ctx.lineTo(cx-10,cy+4); ctx.closePath();
+     ctx.fillStyle='rgba(100,100,100,.25)'; ctx.fill(); ctx.stroke();
+     // cross
+     ctx.strokeStyle='#ef4444'; ctx.lineWidth=3;
+     ctx.beginPath(); ctx.moveTo(cx-14,cy-14); ctx.lineTo(cx+14,cy+14); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(cx+14,cy-14); ctx.lineTo(cx-14,cy+14); ctx.stroke();
+   }
+  },
+];
+
+var canvases={}, isDrawingMap={};
+var BW=110, BH=130; // balloon canvas size
+
+function drawBalloonBase(ctx, colorFill){
+  ctx.clearRect(0,0,BW,BH);
+  var cx=BW/2, cy=52;
+  // balloon shadow
+  ctx.beginPath();
+  ctx.ellipse(cx+4,cy+4,42,50,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,.1)';
+  ctx.fill();
+  // balloon body
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,42,50,0,0,Math.PI*2);
+  ctx.fillStyle=colorFill;
+  ctx.fill();
+  // balloon shine
+  ctx.beginPath();
+  ctx.ellipse(cx-12,cy-18,10,16,Math.PI/4,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  ctx.fill();
+  // knot
+  ctx.beginPath();
+  ctx.moveTo(cx-4,cy+50); ctx.lineTo(cx,cy+54); ctx.lineTo(cx+4,cy+50);
+  ctx.strokeStyle=darken(colorFill,0.25); ctx.lineWidth=2.5; ctx.lineCap='round';
+  ctx.stroke();
+  // string
+  ctx.beginPath();
+  ctx.moveTo(cx,cy+54);
+  ctx.bezierCurveTo(cx+8,cy+68,cx-6,cy+80,cx+2,cy+94);
+  ctx.strokeStyle='#888'; ctx.lineWidth=1.5; ctx.lineDash=[];
+  ctx.stroke();
+}
+
+function darken(hex,amt){
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return 'rgb('+Math.max(0,r-amt*255)+','+Math.max(0,g-amt*255)+','+Math.max(0,b-amt*255)+')';
+}
+
+var balPalette=['#ff8fab','#ffb347','#ffe066','#a8e6cf','#b3d4ff','#d4a8ff','#ffcba4','#b3f0e8'];
+
+function buildBalloon(bal, idx){
+  var item=document.createElement('div');
+  item.className='bal-item';
+
+  var wrap=document.createElement('div');
+  wrap.className='bal-wrap';
+  wrap.style.width=BW+'px'; wrap.style.height=BH+'px';
+
+  // BASE CANVAS (background, icon)
+  var baseCvs=document.createElement('canvas');
+  baseCvs.width=BW; baseCvs.height=BH;
+  baseCvs.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:1';
+  var baseCtx=baseCvs.getContext('2d');
+  drawBalloonBase(baseCtx, balPalette[idx%balPalette.length]);
+  // draw icon
+  bal.drawIcon(baseCtx, BW/2, 52);
+  wrap.appendChild(baseCvs);
+
+  // PAINT CANVAS (user drawing, transparent start)
+  var paintCvs=document.createElement('canvas');
+  paintCvs.width=BW; paintCvs.height=BH;
+  paintCvs.style.cssText='position:absolute;inset:0;z-index:2;cursor:crosshair;touch-action:none';
+  canvases[bal.id]=paintCvs;
+  isDrawingMap[bal.id]=false;
+
+  // clip paint to balloon ellipse
+  function getClipPath(ctx2){
+    ctx2.beginPath();
+    ctx2.ellipse(BW/2,52,42,50,0,0,Math.PI*2);
+  }
+
+  function getPos(e){
+    var rect=paintCvs.getBoundingClientRect();
+    var sx=BW/rect.width, sy=BH/rect.height;
+    if(e.touches) return {x:(e.touches[0].clientX-rect.left)*sx,y:(e.touches[0].clientY-rect.top)*sy};
+    return {x:(e.clientX-rect.left)*sx,y:(e.clientY-rect.top)*sy};
+  }
+
+  function paint(e){
+    if(!isDrawingMap[bal.id])return;
+    e.preventDefault();
+    var pos=getPos(e);
+    var ctx2=paintCvs.getContext('2d');
+    ctx2.save();
+    getClipPath(ctx2);
+    ctx2.clip();
+    ctx2.globalCompositeOperation=isEraser?'destination-out':'source-over';
+    ctx2.beginPath();
+    ctx2.arc(pos.x,pos.y,brushSize,0,Math.PI*2);
+    ctx2.fillStyle=isEraser?'rgba(0,0,0,1)':curColor;
+    ctx2.globalAlpha=isEraser?1:0.7;
+    ctx2.fill();
+    ctx2.restore();
+  }
+
+  paintCvs.addEventListener('mousedown',function(e){isDrawingMap[bal.id]=true;paint(e)});
+  paintCvs.addEventListener('mousemove',paint);
+  paintCvs.addEventListener('mouseup',function(){isDrawingMap[bal.id]=false});
+  paintCvs.addEventListener('mouseleave',function(){isDrawingMap[bal.id]=false});
+  paintCvs.addEventListener('touchstart',function(e){isDrawingMap[bal.id]=true;paint(e)},{passive:false});
+  paintCvs.addEventListener('touchmove',paint,{passive:false});
+  paintCvs.addEventListener('touchend',function(){isDrawingMap[bal.id]=false});
+  wrap.appendChild(paintCvs);
+
+  // badge
+  var badge=document.createElement('div');
+  badge.className='bal-badge'; badge.id='badge_'+bal.id;
+  wrap.appendChild(badge);
+  item.appendChild(wrap);
+
+  var lbl=document.createElement('div');
+  lbl.className='bal-label'; lbl.textContent=bal.label;
+  item.appendChild(lbl);
+
+  var clr=document.createElement('button');
+  clr.className='bal-clear'; clr.textContent='🗑 ล้าง';
+  clr.onclick=function(){
+    paintCvs.getContext('2d').clearRect(0,0,BW,BH);
+    document.getElementById('badge_'+bal.id).className='bal-badge';
+  };
+  item.appendChild(clr);
+  return item;
+}
+
+// dominant color detection
+function getDominantHue(cvs){
+  var ctx=cvs.getContext('2d');
+  var d=ctx.getImageData(0,0,cvs.width,cvs.height).data;
+  var rSum=0,gSum=0,bSum=0,n=0;
+  for(var i=0;i<d.length;i+=4){
+    if(d[i+3]>40){rSum+=d[i];gSum+=d[i+1];bSum+=d[i+2];n++;}
+  }
+  if(!n)return null;
+  return {r:rSum/n,g:gSum/n,b:bSum/n};
+}
+
+function isGreenish(col){ return col && col.g > col.r*1.1 && col.g > col.b*1.05; }
+function isReddish(col){  return col && col.r > col.g*1.15 && col.r > col.b*1.15; }
+
+function checkAnswer(){
+  var pts=0,total=5,details=[];
+  balloons.forEach(function(bal){
+    var col=getDominantHue(canvases[bal.id]);
+    var painted=col!==null;
+    var badge=document.getElementById('badge_'+bal.id);
+    var paintedGreen=isGreenish(col);
+    var paintedRed=isReddish(col);
+    // correct answer: correct=true → should paint GREEN, correct=false → should paint RED
+    var right=(bal.correct && paintedGreen)||(!bal.correct && paintedRed);
+    if(right){ pts++;
+      badge.textContent='✓'; badge.style.cssText='background:#1aab55;color:#fff;';
+      badge.className='bal-badge show';
+    } else if(!painted){
+      badge.textContent='?'; badge.style.cssText='background:#ff8c42;color:#fff;';
+      badge.className='bal-badge show';
+      details.push(bal.label+': ยังไม่ระบาย');
+    } else {
+      badge.textContent='✗'; badge.style.cssText='background:#e22;color:#fff;';
+      badge.className='bal-badge show';
+      details.push(bal.label+': ระบายสีไม่ตรง');
+    }
+  });
+  showResult(pts,total,details);
+}
+
+function showResult(pts,total,details){
+  var perfect=pts>=total;
+  var r=document.getElementById('result');
+  var stars=pts>=total?'⭐⭐⭐':pts>=3?'⭐⭐':'⭐';
+  var col=pts>=total?'#1a7a00':pts>=3?'#d45000':'#cc0000';
+  var msg=pts>=total
+    ?'🎉 เยี่ยมมาก! ระบายสีได้ถูกต้องทั้งหมด!'
+    :pts>=3?'👍 ดีมาก ลองตรวจดูที่เหลืออีกนะ'
+    :'💡 สีเขียว=เหมือนกัน สีแดง=ต่างกัน ลองใหม่นะ';
+  r.innerHTML='<div class="r-stars">'+stars+'</div>'
+    +'<div class="r-score" style="color:'+col+'">'+pts+'/'+total+'</div>'
+    +'<div class="r-msg">'+msg+'</div>'
+    +(details.length?'<div class="r-detail">'+details.join('<br>')+'</div>':'');
+  r.className='result show';
+  if(perfect) confetti();
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  balloons.forEach(function(bal){
+    canvases[bal.id].getContext('2d').clearRect(0,0,BW,BH);
+    document.getElementById('badge_'+bal.id).className='bal-badge';
+  });
+  document.getElementById('result').className='result';
+  document.getElementById('result').innerHTML='';
+}
+
+function confetti(){
+  var cols=['#22c55e','#f59e0b','#3b82f6','#ec4899','#a855f7','#ef4444'];
+  for(var i=0;i<70;i++){(function(i){setTimeout(function(){
+    var e=document.createElement('div');
+    e.className='cfp';
+    e.style.cssText='left:'+Math.random()*100+'vw;top:0;width:'+(7+Math.random()*9)+'px;height:'+(7+Math.random()*9)+'px;background:'+cols[~~(Math.random()*cols.length)]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(1.5+Math.random()*2)+'s';
+    document.body.appendChild(e);
+    setTimeout(function(){e.remove();},4500);
+  },i*35);})(i);}
+}
+
+buildPicker();
+var grid=document.getElementById('balloonGrid');
+balloons.forEach(function(bal,idx){ grid.appendChild(buildBalloon(bal,idx)); });
+</script>
+
+</body>
+</html>

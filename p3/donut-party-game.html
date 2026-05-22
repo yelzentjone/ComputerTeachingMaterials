@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ปาร์ตี้โดนัท</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#304858;
+      --green:#377f39;
+      --card:#fffffff0;
+      --line:#d7e4ec;
+      --pink:#e66a9f;
+      --choco:#8b5a35;
+      --mint:#5ab9b0;
+      --lemon:#efe26a;
+      --purple:#9d70dd;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Mitr",sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#c8eaff 0%, #fff9f6 58%, #dff0c6 100%);
+      min-height:100vh;
+    }
+    .page{max-width:1080px;margin:0 auto;padding:18px 16px 90px}
+    .back{
+      display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#2e5873;background:#ffffffdb;
+      padding:10px 14px;border-radius:16px;box-shadow:0 8px 16px rgba(0,0,0,.08)
+    }
+    .hero,.panel{
+      background:var(--card);
+      border-radius:28px;
+      box-shadow:0 16px 34px rgba(48,72,88,.12);
+    }
+    .hero{margin-top:14px;padding:20px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center}
+    .badge{display:inline-block;background:#ffe8f3;color:#c85a87;padding:6px 14px;border-radius:999px;font-size:14px}
+    h1{margin:10px 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.05;color:var(--green)}
+    .hero p{margin:0;font-size:18px;line-height:1.7;color:#52707d}
+    .hero-art{text-align:center}
+    .hero-art svg{max-width:260px;width:100%;height:auto}
+    .panel{margin-top:18px;padding:18px}
+    .panel h2{margin:0 0 8px;font-size:28px;color:#cf5f94}
+    .desc{margin:0 0 14px;font-size:17px;color:#5b717d;line-height:1.65}
+    .donut-row{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:12px;
+    }
+    .donut-card,.pick-card{
+      border:3px solid var(--line);
+      border-radius:22px;
+      background:#fff;
+      padding:10px;
+      text-align:center;
+    }
+    .donut-card input,.pick-card input{
+      width:74px;
+      height:54px;
+      border-radius:16px;
+      border:3px solid var(--line);
+      font-family:"Mitr",sans-serif;
+      font-size:28px;
+      text-align:center;
+      color:#2c5570;
+      margin-top:8px;
+    }
+    .table{
+      overflow:auto;
+      border-radius:20px;
+      border:2px solid #e3ebf0;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:#fffdf8;
+      font-size:18px;
+    }
+    th,td{
+      border:1px solid #d8e4ec;
+      padding:12px 10px;
+      text-align:center;
+      min-width:110px;
+    }
+    th{background:#fff3c7}
+    td input{
+      width:74px;
+      height:52px;
+      border-radius:16px;
+      border:3px solid var(--line);
+      font-family:"Mitr",sans-serif;
+      font-size:26px;
+      text-align:center;
+      color:#2c5570;
+    }
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    button{
+      border:none;border-radius:18px;padding:13px 22px;font-family:"Mitr",sans-serif;font-size:20px;cursor:pointer
+    }
+    .check{background:linear-gradient(135deg,#e66a9f,#ca4e86);color:#fff}
+    .reset{background:#fff;border:2px solid var(--line);color:#5b717d}
+    .result{
+      margin-top:16px;background:#ffffffdb;border-radius:24px;padding:18px;text-align:center;font-size:20px;color:#56707c;line-height:1.7
+    }
+    .score{font-size:50px;line-height:1;color:#2e7f34;margin:8px 0}
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;text-align:center}
+      .donut-row{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 620px){
+      .donut-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="menu.html">← กลับหน้าเมนู</a>
+
+    <section class="hero">
+      <div>
+        <div class="badge">กิจกรรม 1.3</div>
+        <h1>ปาร์ตี้โดนัท</h1>
+        <p>ฝึกคิดลำดับและคำนวณจำนวนโดนัทจากข้อมูลที่มี ทั้งแบบจับคู่คนกับโดนัท และแบบนับจำนวนที่หยิบไปกับจำนวนที่เหลือ</p>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 260 220" aria-hidden="true">
+          <circle cx="90" cy="100" r="42" fill="#eaa15f"></circle>
+          <circle cx="90" cy="100" r="18" fill="#fff"></circle>
+          <path d="M52 90 C64 70 112 72 128 92 C120 118 66 120 52 90Z" fill="#e66a9f"></path>
+          <circle cx="160" cy="128" r="34" fill="#eaa15f"></circle>
+          <circle cx="160" cy="128" r="14" fill="#fff"></circle>
+          <path d="M128 120 C136 102 178 102 192 122 C186 142 140 144 128 120Z" fill="#9d70dd"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ด่านที่ 1 ใครหยิบโดนัทชิ้นไหน</h2>
+      <p class="desc">ลำดับเด็ก A ถึง F ในการหยิบโดนัทคือ A, B, C, D, E, F ให้พิมพ์ตัวอักษรชื่อเด็กลงใต้โดนัทให้ถูกตามลำดับชิ้นที่หยิบ</p>
+      <div class="donut-row" id="donutRow"></div>
+    </section>
+
+    <section class="panel">
+      <h2>ด่านที่ 2 จำนวนโดนัทที่หยิบไปและเหลือ</h2>
+      <p class="desc">เริ่มต้นมีโดนัท 20 ชิ้น ใช้ข้อมูลจำนวนที่หยิบไปหรือจำนวนที่เหลือของแต่ละคน เติมช่องว่างให้ถูกต้อง</p>
+      <div class="table">
+        <table>
+          <tr>
+            <th>เด็ก</th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+            <th>E</th>
+            <th>F</th>
+          </tr>
+          <tr>
+            <th>จำนวนที่หยิบไป</th>
+            <td>2</td>
+            <td>4</td>
+            <td><input id="pickC" inputmode="numeric" maxlength="2"></td>
+            <td>3</td>
+            <td>3</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <th>จำนวนที่เหลือ</th>
+            <td>18</td>
+            <td><input id="leftB" inputmode="numeric" maxlength="2"></td>
+            <td>11</td>
+            <td>8</td>
+            <td><input id="leftE" inputmode="numeric" maxlength="2"></td>
+            <td>6</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="buttons">
+        <button class="check" id="checkBtn">ตรวจคำตอบ</button>
+        <button class="reset" id="resetBtn">ล้างคำตอบ</button>
+      </div>
+
+      <div class="result">
+        <div id="stars" style="font-size:36px">☆☆☆</div>
+        <div class="score" id="scoreText">0 / 9</div>
+        <div id="messageText">ตอบให้ครบทั้ง 2 ด่านก่อน แล้วกดตรวจคำตอบ</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const donutAnswers = ['C', 'B', 'D', 'E', 'A', 'F'];
+    const donutColors = ['#efe26a', '#e66a9f', '#f7f0c5', '#5ab9b0', '#8b5a35', '#9d70dd'];
+
+    function donutSvg(color) {
+      return `
+        <svg viewBox="0 0 110 110" width="92" height="92" aria-hidden="true">
+          <circle cx="55" cy="55" r="40" fill="#eaa15f"></circle>
+          <circle cx="55" cy="55" r="16" fill="#fff"></circle>
+          <path d="M20 48 C26 28 80 26 92 48 C84 74 30 76 20 48Z" fill="${color}"></path>
+        </svg>
+      `;
+    }
+
+    const donutRow = document.getElementById('donutRow');
+    donutAnswers.forEach((_, index) => {
+      const card = document.createElement('div');
+      card.className = 'donut-card';
+      card.innerHTML = `
+        <div style="font-size:24px;font-weight:600">${index + 1}</div>
+        ${donutSvg(donutColors[index])}
+        <input id="donut${index}" maxlength="1" style="text-transform:uppercase">
+      `;
+      donutRow.appendChild(card);
+    });
+
+    const allInputs = [...document.querySelectorAll('input')];
+    allInputs.forEach((input) => {
+      const max = Number(input.maxLength || 2);
+      input.addEventListener('input', () => {
+        if (input.id.startsWith('donut')) {
+          input.value = input.value.replace(/[^A-F]/gi, '').slice(0, 1).toUpperCase();
+        } else {
+          input.value = input.value.replace(/[^0-9]/g, '').slice(0, max);
+        }
+      });
+    });
+
+    function readNumber(id) {
+      const value = document.getElementById(id).value.trim();
+      if (!value) return null;
+      const parsed = Number.parseInt(value, 10);
+      return Number.isNaN(parsed) ? null : parsed;
+    }
+
+    function readLetter(id) {
+      return document.getElementById(id).value.trim().toUpperCase();
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let score = 0;
+
+      donutAnswers.forEach((answer, index) => {
+        const input = document.getElementById(`donut${index}`);
+        if (readLetter(`donut${index}`) === answer) {
+          score += 1;
+          input.style.borderColor = '#6bc55b';
+          input.style.background = '#f1ffef';
+        } else {
+          input.style.borderColor = '#f47f7f';
+          input.style.background = '#fff2f2';
+        }
+      });
+
+      const numericAnswers = {
+        pickC: 5,
+        leftB: 14,
+        leftE: 5
+      };
+
+      Object.entries(numericAnswers).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (readNumber(id) === value) {
+          score += 1;
+          input.style.borderColor = '#6bc55b';
+          input.style.background = '#f1ffef';
+        } else {
+          input.style.borderColor = '#f47f7f';
+          input.style.background = '#fff2f2';
+        }
+      });
+
+      document.getElementById('scoreText').textContent = `${score} / 9`;
+      if (score === 9) {
+        document.getElementById('stars').textContent = '★★★';
+        document.getElementById('messageText').textContent = 'ยอดเยี่ยม จัดลำดับและคำนวณโดนัทได้ครบทุกข้อ';
+      } else if (score >= 6) {
+        document.getElementById('stars').textContent = '★★☆';
+        document.getElementById('messageText').textContent = 'ดีมาก ลองย้อนดูจำนวนที่เหลือหลังแต่ละคนหยิบอีกครั้ง';
+      } else {
+        document.getElementById('stars').textContent = '★☆☆';
+        document.getElementById('messageText').textContent = 'เริ่มจากหาจำนวนที่เหลือทีละขั้น จะช่วยให้เติมช่องว่างได้ง่ายขึ้น';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      allInputs.forEach((input) => {
+        input.value = '';
+        input.style.borderColor = '#d7e4ec';
+        input.style.background = '#fff';
+      });
+      document.getElementById('stars').textContent = '☆☆☆';
+      document.getElementById('scoreText').textContent = '0 / 9';
+      document.getElementById('messageText').textContent = 'ตอบให้ครบทั้ง 2 ด่านก่อน แล้วกดตรวจคำตอบ';
+    });
+  </script>
+</body>
+</html>

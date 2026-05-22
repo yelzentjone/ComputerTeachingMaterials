@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>เกมแยกสีผลไม้</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Sarabun',sans-serif; }
+html, body { width:100%; height:100%; overflow:hidden; }
+body {
+    background: linear-gradient(180deg, #5ec8f5 0%, #a8e4ff 45%, #7cc93a 45%, #5ab020 100%);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.cloud { position:fixed; background:white; border-radius:100px; opacity:.85; pointer-events:none; z-index:0; }
+.cloud::before,.cloud::after { content:''; position:absolute; background:white; border-radius:50%; }
+.c1 { width:200px; height:65px; top:90px; left:60px; }
+.c1::before { width:90px; height:90px; top:-40px; left:25px; }
+.c1::after  { width:75px; height:75px; top:-30px; right:20px; }
+.c2 { width:240px; height:75px; top:110px; right:100px; }
+.c2::before { width:100px; height:100px; top:-45px; left:35px; }
+.c2::after  { width:90px; height:90px; top:-35px; right:30px; }
+
+/* TOP BAR */
+.top-bar {
+    position:relative; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 20px; flex-shrink:0;
+}
+.hud-left { display:flex; gap:10px; }
+.hud-card {
+    background:white; border-radius:18px;
+    padding:6px 16px; display:flex; align-items:center;
+    gap:8px; box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.hud-card .ico { font-size:22px; }
+.hud-card .lbl { font-size:13px; font-weight:600; color:#555; line-height:1; }
+.hud-card .val { font-size:28px; font-weight:800; line-height:1; }
+.progress-mid {
+    flex:1; margin:0 16px; height:28px;
+    background:rgba(255,255,255,.45); border-radius:50px;
+    overflow:hidden; box-shadow:inset 0 2px 6px rgba(0,0,0,.12);
+}
+.progress-mid-fill {
+    height:100%; background:linear-gradient(90deg,#4cbf3a,#ffe000);
+    border-radius:50px; transition:width .4s ease;
+}
+.hud-right { display:flex; gap:8px; }
+.circle-btn {
+    width:46px; height:46px; background:white; border-radius:50%;
+    display:flex; justify-content:center; align-items:center;
+    font-size:22px; box-shadow:0 4px 10px rgba(0,0,0,.18); cursor:pointer;
+}
+
+/* CENTER */
+.center-zone {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    position:relative; z-index:5; padding:0 0 8px 0; min-height:0;
+}
+.fruit-circle {
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.88) 46%, rgba(235,247,255,.96) 100%);
+    border-radius:50%;
+    display:flex; justify-content:center; align-items:center;
+    box-shadow:
+        0 16px 34px rgba(18,91,145,.18),
+        inset 0 0 0 8px rgba(255,255,255,.8),
+        inset 0 -10px 22px rgba(125,181,214,.16);
+    border:3px solid rgba(255,255,255,.92);
+    width:min(30vw,240px); height:min(30vw,240px); flex-shrink:0;
+    overflow:hidden;
+    position:relative;
+}
+.fruit-circle::before {
+    content:'';
+    position:absolute; inset:14px;
+    border-radius:50%;
+    border:2px dashed rgba(79,164,223,.22);
+    pointer-events:none;
+}
+.fruit-circle::after {
+    content:'';
+    position:absolute; top:26px; left:42px;
+    width:34%; height:18%;
+    border-radius:50%;
+    background:rgba(255,255,255,.48);
+    filter:blur(3px);
+    pointer-events:none;
+}
+.fruit-circle img {
+    width:84%; height:84%; object-fit:contain;
+    transition: opacity .25s ease, transform .2s ease;
+    position:relative; z-index:1;
+    filter:drop-shadow(0 8px 10px rgba(15,72,112,.12));
+}
+.fruit-circle img.loading { opacity:0.3; }
+.fruit-circle.pop img { transform:scale(1.04); }
+.fruit-circle.pop { animation:pop .3s ease; }
+@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+.fruit-tag {
+    margin-top:12px; padding:9px 34px;
+    background:linear-gradient(180deg,#ffffff 0%,#f3f8fc 100%);
+    border:2px solid rgba(255,255,255,.92);
+    border-radius:999px; font-size:clamp(18px,2.5vw,28px);
+    font-weight:800; color:#17324a;
+    box-shadow:0 10px 20px rgba(14,75,118,.14); white-space:nowrap;
+}
+.question-text {
+    margin-top:8px; font-size:clamp(16px,2vw,24px);
+    font-weight:700; color:#17324a;
+    background:rgba(255,255,255,.45);
+    padding:4px 14px;
+    border-radius:999px;
+}
+
+/* BASKETS */
+.baskets-zone {
+    flex-shrink:0; display:flex; justify-content:center;
+    align-items:flex-end; gap:clamp(6px,1.2vw,16px);
+    padding:0 12px 6px; position:relative; z-index:10;
+}
+.basket {
+    display:flex; flex-direction:column; align-items:center;
+    cursor:pointer; transition:transform .18s;
+    flex:1; max-width:130px; min-width:60px;
+}
+.basket:hover { transform:translateY(-6px) scale(1.06); }
+.bucket-top { display:flex; justify-content:center; gap:5px; margin-bottom:2px; }
+.bucket-top img {
+    width:clamp(24px,3.2vw,40px); height:clamp(24px,3.2vw,40px); object-fit:contain;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.16));
+}
+.bucket {
+    width:100%; aspect-ratio:1.2/1;
+    border-radius:14px 14px 26px 26px;
+    position:relative; box-shadow:0 6px 14px rgba(0,0,0,.22);
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px;
+}
+.bucket::before {
+    content:''; position:absolute; top:-12px; left:0;
+    width:100%; height:24px; border-radius:50%;
+    background:rgba(255,255,255,.22);
+}
+.bucket.red    { background:#e83030; }
+.bucket.orange { background:#f59a10; }
+.bucket.yellow { background:#f0d100; }
+.bucket.green  { background:#5eba18; }
+.bucket.blue   { background:#1585f5; }
+.bucket.purple { background:#9232dc; }
+.bucket.white  { background:#e8e8e8; border:2px solid #ccc; }
+.bucket-label {
+    font-size:clamp(14px,2vw,22px); font-weight:800; color:white;
+    text-shadow:0 2px 5px rgba(0,0,0,.4); letter-spacing:.5px;
+}
+.bucket.white .bucket-label { color:#333; }
+
+/* BOTTOM */
+.bottom-bar {
+    flex-shrink:0; display:flex; align-items:center; gap:12px;
+    padding:5px 20px 8px; position:relative; z-index:10;
+}
+.bottom-bar .lbl { font-size:15px; font-weight:700; white-space:nowrap; }
+.prog-wrap { flex:1; height:20px; background:rgba(255,255,255,.5); border-radius:30px; overflow:hidden; }
+.prog-fill { height:100%; background:#5ec020; border-radius:30px; transition:width .4s ease; }
+.prog-txt { font-size:16px; font-weight:800; white-space:nowrap; }
+
+/* FEEDBACK */
+.feedback {
+    position:fixed; top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:90px; z-index:999; pointer-events:none;
+    opacity:0; transition:transform .15s ease, opacity .3s ease;
+}
+.feedback.show { transform:translate(-50%,-50%) scale(1); opacity:1; }
+
+/* WIN SCREEN */
+.win-screen {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,.55); z-index:1000;
+    justify-content:center; align-items:center;
+}
+.win-screen.show { display:flex; }
+.win-box {
+    background:white; border-radius:32px; padding:48px 64px;
+    text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.win-box h1 { font-size:52px; margin-bottom:10px; }
+.win-box p  { font-size:26px; color:#666; }
+.win-score  { font-size:64px; font-weight:800; color:#4cbf3a; margin:16px 0; }
+.win-btn {
+    background:#4cbf3a; color:white; border:none; border-radius:50px;
+    padding:14px 50px; font-size:28px; font-family:'Sarabun',sans-serif;
+    font-weight:700; cursor:pointer; box-shadow:0 6px 14px rgba(0,0,0,.2);
+}
+.win-btn:hover { background:#3aaa2c; }
+</style>
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="hud-left">
+        <div class="hud-card">
+            <span class="ico">🕒</span>
+            <div><div class="lbl">เวลา</div><div class="val" id="time">60</div></div>
+        </div>
+        <div class="hud-card">
+            <span class="ico">🎯</span>
+            <div><div class="lbl">คะแนน</div><div class="val" id="score">0</div></div>
+        </div>
+        <div class="hud-card">
+            <div><div class="lbl">ด่าน</div><div class="val" id="levelText">1/50</div></div>
+        </div>
+    </div>
+    <div class="progress-mid">
+        <div class="progress-mid-fill" id="topProgress" style="width:0%"></div>
+    </div>
+    <div class="hud-right">
+        <div class="circle-btn">⭐</div>
+        <div class="circle-btn" id="soundBtn">🔊</div>
+    </div>
+</div>
+
+<!-- CENTER -->
+<div class="center-zone">
+    <div class="fruit-circle" id="fruitFrame">
+        <img id="fruitImg" src="" alt="ผลไม้">
+    </div>
+    <div class="fruit-tag" id="fruitName">...</div>
+    <div class="question-text">ผลไม้นี้อยู่ตะกร้าสีอะไร?</div>
+</div>
+
+<!-- BASKETS -->
+<div class="baskets-zone">
+    <div class="basket" onclick="checkAnswer('แดง')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/590/590685.png">
+        </div>
+        <div class="bucket red"><span class="bucket-label">แดง</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('ส้ม')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081986.png">
+        </div>
+        <div class="bucket orange"><span class="bucket-label">ส้ม</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('เหลือง')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/415/415682.png">
+        </div>
+        <div class="bucket yellow"><span class="bucket-label">เหลือง</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('เขียว')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/765/765547.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/3082/3082037.png">
+        </div>
+        <div class="bucket green"><span class="bucket-label">เขียว</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('น้ำเงิน')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/590/590772.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/590/590772.png">
+        </div>
+        <div class="bucket blue"><span class="bucket-label">น้ำเงิน</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('ม่วง')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/3194/3194766.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/1412/1412565.png">
+        </div>
+        <div class="bucket purple"><span class="bucket-label">ม่วง</span></div>
+    </div>
+    <div class="basket" onclick="checkAnswer('ขาว')">
+        <div class="bucket-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/1041/1041353.png">
+            <img src="https://cdn-icons-png.flaticon.com/512/765/765613.png">
+        </div>
+        <div class="bucket white"><span class="bucket-label">ขาว</span></div>
+    </div>
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom-bar">
+    <span class="lbl">ความคืบหน้า</span>
+    <div class="prog-wrap"><div class="prog-fill" id="bottomProgress" style="width:0%"></div></div>
+    <span class="prog-txt" id="progressText">0 / 50</span>
+</div>
+
+<div class="feedback" id="feedback">✅</div>
+
+<div class="win-screen" id="winScreen">
+    <div class="win-box">
+        <h1 id="winTitle">🎉 ยอดเยี่ยมมาก!</h1>
+        <p id="winSub">ตอบครบ 50 ผลไม้แล้ว!</p>
+        <div class="win-score" id="finalScore">0 คะแนน</div>
+        <button class="win-btn" onclick="restartGame()">🔄 เล่นใหม่</button>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   ภาพวัตถุ 50 ชนิดจากชุดไอคอนเดียวกัน
+===================================================== */
+function emojiImg(code){
+    return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${code}.svg`;
+}
+
+const fruits = [
+  /* ===== แดง (10) ===== */
+  { name:"แอปเปิ้ลแดง", color:"แดง", image: emojiImg("1f34e") },
+  { name:"สตรอว์เบอร์รี", color:"แดง", image: emojiImg("1f353") },
+  { name:"มะเขือเทศ", color:"แดง", image: emojiImg("1f345") },
+  { name:"เชอร์รี่", color:"แดง", image: emojiImg("1f352") },
+  { name:"แตงโม", color:"แดง", image: emojiImg("1f349") },
+  { name:"กุหลาบ", color:"แดง", image: emojiImg("1f339") },
+  { name:"รถสีแดง", color:"แดง", image: emojiImg("1f697") },
+  { name:"รถดับเพลิง", color:"แดง", image: emojiImg("1f692") },
+  { name:"หัวใจแดง", color:"แดง", image: emojiImg("2764") },
+  { name:"แอปเปิ้ลแดงอีกลูก", color:"แดง", image: emojiImg("1f34e") },
+
+  /* ===== ส้ม (7) ===== */
+  { name:"ส้ม", color:"ส้ม", image: emojiImg("1f34a") },
+  { name:"แครอท", color:"ส้ม", image: emojiImg("1f955") },
+  { name:"ลูกบาส", color:"ส้ม", image: emojiImg("1f3c0") },
+  { name:"ใบไม้ร่วง", color:"ส้ม", image: emojiImg("1f342") },
+  { name:"ฟักทอง", color:"ส้ม", image: emojiImg("1f383") },
+  { name:"กรวยจราจร", color:"ส้ม", image: emojiImg("1f6a7") },
+  { name:"ลูกบอลสีส้ม", color:"ส้ม", image: emojiImg("1f7e0") },
+
+  /* ===== เหลือง (7) ===== */
+  { name:"กล้วย", color:"เหลือง", image: emojiImg("1f34c") },
+  { name:"มะนาว", color:"เหลือง", image: emojiImg("1f34b") },
+  { name:"ดาว", color:"เหลือง", image: emojiImg("2b50") },
+  { name:"ลูกเจี๊ยบ", color:"เหลือง", image: emojiImg("1f425") },
+  { name:"แท็กซี่", color:"เหลือง", image: emojiImg("1f695") },
+  { name:"พระอาทิตย์", color:"เหลือง", image: emojiImg("2600") },
+  { name:"วงกลมสีเหลือง", color:"เหลือง", image: emojiImg("1f7e1") },
+
+  /* ===== เขียว (8) ===== */
+  { name:"แอปเปิ้ลเขียว", color:"เขียว", image: emojiImg("1f34f") },
+  { name:"กบ", color:"เขียว", image: emojiImg("1f438") },
+  { name:"เต่า", color:"เขียว", image: emojiImg("1f422") },
+  { name:"แตงกวา", color:"เขียว", image: emojiImg("1f952") },
+  { name:"ต้นไม้", color:"เขียว", image: emojiImg("1f333") },
+  { name:"ใบไม้", color:"เขียว", image: emojiImg("1f343") },
+  { name:"จระเข้", color:"เขียว", image: emojiImg("1f40a") },
+  { name:"วงกลมสีเขียว", color:"เขียว", image: emojiImg("1f7e2") },
+
+  /* ===== น้ำเงิน (4) ===== */
+  { name:"วงกลมสีน้ำเงิน", color:"น้ำเงิน", image: emojiImg("1f535") },
+  { name:"เพชรสีน้ำเงิน", color:"น้ำเงิน", image: emojiImg("1f537") },
+  { name:"หนังสือสีน้ำเงิน", color:"น้ำเงิน", image: emojiImg("1f4d8") },
+  { name:"รถสีน้ำเงิน", color:"น้ำเงิน", image: emojiImg("1f699") },
+
+  /* ===== ม่วง (6) ===== */
+  { name:"องุ่น", color:"ม่วง", image: emojiImg("1f347") },
+  { name:"หน้าปีศาจม่วง", color:"ม่วง", image: emojiImg("1f47f") },
+  { name:"วงกลมสีม่วง", color:"ม่วง", image: emojiImg("1f7e3") },
+  { name:"มันหวาน", color:"ม่วง", image: emojiImg("1f360") },
+  { name:"หัวใจสีม่วง", color:"ม่วง", image: emojiImg("1f49c") },
+  { name:"ร่มสีม่วง", color:"ม่วง", image: emojiImg("1f302") },
+
+  /* ===== ขาว (8) ===== */
+  { name:"มะพร้าว", color:"ขาว", image: emojiImg("1f965") },
+  { name:"นม", color:"ขาว", image: emojiImg("1f95b") },
+  { name:"เมฆ", color:"ขาว", image: emojiImg("2601") },
+  { name:"ข้าว", color:"ขาว", image: emojiImg("1f35a") },
+  { name:"ไข่", color:"ขาว", image: emojiImg("1f95a") },
+  { name:"กระต่าย", color:"ขาว", image: emojiImg("1f407") },
+  { name:"หิมะ", color:"ขาว", image: emojiImg("2744") },
+  { name:"ตุ๊กตาหิมะ", color:"ขาว", image: emojiImg("26c4") },
+];
+
+/* =====================================================
+   Game Logic
+===================================================== */
+let shuffled=[], current=0, score=0, time=60, gameOver=false;
+const total = fruits.length;
+
+function shuffle(arr){
+    const a=[...arr];
+    for(let i=a.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+}
+
+function updateUI(){
+    const pct=(current/total)*100;
+    document.getElementById("topProgress").style.width=pct+"%";
+    document.getElementById("bottomProgress").style.width=pct+"%";
+    document.getElementById("progressText").innerText=current+" / "+total;
+    document.getElementById("levelText").innerText=(current+1)+"/"+total;
+}
+
+function loadFruit(){
+    if(current>=total) return;
+    const f=shuffled[current];
+    const img=document.getElementById("fruitImg");
+    img.classList.add("loading");
+    img.onload=()=>img.classList.remove("loading");
+    img.onerror=()=>img.classList.remove("loading");
+    img.src=f.image;
+    document.getElementById("fruitName").innerText=f.name;
+    updateUI();
+}
+
+function showFeedback(emoji){
+    const fb=document.getElementById("feedback");
+    fb.innerText=emoji;
+    fb.classList.add("show");
+    setTimeout(()=>fb.classList.remove("show"),600);
+}
+
+function checkAnswer(color){
+    if(gameOver) return;
+    const f=shuffled[current];
+    if(color===f.color){
+        score+=10;
+        document.getElementById("score").innerText=score;
+        showFeedback("✅");
+        const fr=document.getElementById("fruitFrame");
+        fr.classList.remove("pop"); void fr.offsetWidth; fr.classList.add("pop");
+        current++;
+        if(current>=total){ endGame(true); return; }
+        setTimeout(loadFruit,250);
+    } else {
+        score=Math.max(0,score-5);
+        document.getElementById("score").innerText=score;
+        showFeedback("❌");
+    }
+}
+
+function endGame(win){
+    gameOver=true;
+    document.getElementById("finalScore").innerText=score+" คะแนน";
+    document.getElementById("winTitle").innerText=win?"🎉 ยอดเยี่ยมมาก!":"⏰ หมดเวลา!";
+    document.getElementById("winSub").innerText=win?"ตอบครบ "+total+" ผลไม้แล้ว!":"ตอบได้ "+current+" ข้อ";
+    document.getElementById("winScreen").classList.add("show");
+}
+
+function restartGame(){
+    current=0; score=0; time=60; gameOver=false;
+    shuffled=shuffle(fruits);
+    document.getElementById("score").innerText=0;
+    document.getElementById("time").innerText=60;
+    document.getElementById("time").style.color="";
+    document.getElementById("winScreen").classList.remove("show");
+    loadFruit();
+}
+
+/* Init */
+shuffled=shuffle(fruits);
+loadFruit();
+
+/* Timer */
+setInterval(()=>{
+    if(gameOver) return;
+    if(time>0){
+        time--;
+        const el=document.getElementById("time");
+        el.innerText=time;
+        el.style.color=time<=10?"#d00":"";
+    } else { endGame(false); }
+},1000);
+
+document.getElementById("soundBtn").onclick=function(){
+    this.innerText=this.innerText==="🔊"?"🔇":"🔊";
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.2 | สื่อการสอนครูเยล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(180deg, #fff0d9 0%, #fff9ef 100%);
+      --card: rgba(255,255,255,0.94);
+      --line: rgba(173,97,22,0.12);
+      --ink: #4a3620;
+      --muted: #746252;
+      --accent: #ea8a2e;
+      --shadow: 0 20px 52px rgba(74,54,32,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Mitr", sans-serif; color: var(--ink); background: var(--bg); }
+    .page { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .hero, .section { background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); }
+    .hero { padding: 24px; margin-bottom: 20px; }
+    .section { padding: 22px; margin-bottom: 18px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 15px; }
+    h1 { margin: 12px 0 6px; font-size: clamp(32px, 5vw, 48px); }
+    h2 { margin: 0 0 14px; font-size: 24px; }
+    .hero p, .item p { margin: 0; color: var(--muted); line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .item:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(74,54,32,0.12); }
+    .label { display: inline-block; margin-bottom: 8px; padding: 5px 10px; border-radius: 999px; background: #fff1e4; color: var(--accent); font-size: 13px; }
+    .item h3 { margin: 0 0 6px; font-size: 21px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <a class="back" href="../index.html">← กลับหน้าแรก</a>
+      <h1>สื่อการสอน ป.2</h1>
+      <p>รวมหน้าเมนู เกมการเรียนรู้ เอกสาร PDF และวิดีโอบทเรียนของชั้น ป.2 เพื่อให้เข้าใช้งานได้สะดวกจากจุดเดียว</p>
+    </section>
+
+    <section class="section">
+      <h2>เมนูหลักและเกม</h2>
+      <div class="grid">
+        <a class="item" href="menu.html">
+          <span class="label">เมนูหลัก</span>
+          <h3>หน้าเมนู ป.2</h3>
+          <p>เข้าสู่หน้าเมนูต้นฉบับของบทเรียน ป.2</p>
+        </a>
+        <a class="item" href="chef-game.html">
+          <span class="label">Game</span>
+          <h3>Chef Game</h3>
+          <p>เกมฝึกทักษะการเรียนรู้แบบโต้ตอบ</p>
+        </a>
+        <a class="item" href="house-game.html">
+          <span class="label">Game</span>
+          <h3>House Game</h3>
+          <p>เกมกิจกรรมประกอบการสอน</p>
+        </a>
+        <a class="item" href="train-game.html">
+          <span class="label">Game</span>
+          <h3>Train Game</h3>
+          <p>เกมการเรียนรู้ในรูปแบบ HTML</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>เอกสารและวิดีโอ</h2>
+      <div class="grid">
+        <a class="item" href="CS-P2-0.pdf">
+          <span class="label">PDF</span>
+          <h3>CS-P2-0</h3>
+          <p>เอกสารบทเรียน ป.2 ชุดที่ 1</p>
+        </a>
+        <a class="item" href="CS-P2-1.pdf">
+          <span class="label">PDF</span>
+          <h3>CS-P2-1</h3>
+          <p>เอกสารบทเรียน ป.2 ชุดที่ 2</p>
+        </a>
+        <a class="item" href="CS-P2-Test.pdf">
+          <span class="label">PDF</span>
+          <h3>CS-P2-Test</h3>
+          <p>เอกสารแบบทดสอบหรือแบบฝึกเสริม</p>
+        </a>
+        <a class="item" href="[Coding] การแก้ปัญหาอย่างเป็นขั้นตอน (เทคโนโลยี ป.2 บทที่ 1).mp4">
+          <span class="label">Video</span>
+          <h3>วิดีโอบทเรียน ป.2</h3>
+          <p>เปิดไฟล์วิดีโอประกอบบทเรียนหลัก</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

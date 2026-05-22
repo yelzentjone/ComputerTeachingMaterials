@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกมเทคโนโลยี ป.2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --sky1:#97d9ff;
+      --sky2:#e9f9ff;
+      --leaf:#8ccf5c;
+      --leaf-dark:#5ea635;
+      --card:#ffffffee;
+      --ink:#23404d;
+      --orange:#ffb347;
+      --pink:#ff8e8e;
+      --blue:#70b9ff;
+      --brown:#6e4f34;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Mitr",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 12%, #fff7b0 0 6%, transparent 7%),
+        linear-gradient(180deg, var(--sky1), var(--sky2) 58%, #d6f2bf 100%);
+      overflow-x:hidden;
+    }
+    .cloud,.cloud::before,.cloud::after{
+      position:absolute;
+      background:#fff;
+      border-radius:999px;
+      content:"";
+    }
+    .cloud{
+      width:140px;height:44px;opacity:.8;
+      animation:float 18s ease-in-out infinite;
+    }
+    .cloud::before{width:70px;height:60px;left:18px;top:-26px}
+    .cloud::after{width:54px;height:48px;right:14px;top:-20px}
+    .c1{top:48px;left:4%}
+    .c2{top:96px;right:8%;animation-delay:3s}
+    .c3{top:160px;left:60%;transform:scale(.8);animation-delay:7s}
+    @keyframes float{
+      0%,100%{transform:translateX(0)}
+      50%{transform:translateX(26px)}
+    }
+    .page{
+      position:relative;
+      z-index:1;
+      max-width:980px;
+      margin:0 auto;
+      padding:28px 16px 110px;
+    }
+    .hero{
+      background:var(--card);
+      border-radius:34px;
+      box-shadow:0 20px 50px rgba(35,64,77,.14);
+      padding:24px 22px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+      align-items:center;
+    }
+    .hero small{
+      display:inline-block;
+      background:#d7efff;
+      color:#25639b;
+      padding:6px 14px;
+      border-radius:999px;
+      font-size:14px;
+    }
+    h1{
+      margin:10px 0 8px;
+      font-size:clamp(30px, 5vw, 52px);
+      line-height:1.05;
+      color:#2f7d32;
+    }
+    .hero p{
+      margin:0;
+      font-size:18px;
+      line-height:1.65;
+      color:#42616d;
+    }
+    .robot-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .robot-wrap svg{max-width:260px;width:100%;height:auto;animation:bob 3s ease-in-out infinite}
+    @keyframes bob{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:24px;
+    }
+    .card{
+      text-decoration:none;
+      color:inherit;
+      background:var(--card);
+      border-radius:28px;
+      padding:18px;
+      box-shadow:0 14px 30px rgba(35,64,77,.12);
+      transition:transform .2s ease, box-shadow .2s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 22px 42px rgba(35,64,77,.16)}
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:auto -30px -30px auto;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      opacity:.16;
+    }
+    .chef::after{background:var(--orange)}
+    .train::after{background:var(--blue)}
+    .house::after{background:var(--pink)}
+    .tag{
+      display:inline-block;
+      padding:5px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:#fff;
+      margin-bottom:10px;
+    }
+    .chef .tag{background:#f39a35}
+    .train .tag{background:#4487dd}
+    .house .tag{background:#eb6f9f}
+    .icon{
+      width:92px;
+      height:92px;
+      border-radius:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:12px;
+    }
+    .chef .icon{background:#fff4de}
+    .train .icon{background:#e8f4ff}
+    .house .icon{background:#fff1f6}
+    .card h2{
+      margin:0 0 6px;
+      font-size:28px;
+      line-height:1.1;
+    }
+    .card p{
+      margin:0;
+      line-height:1.6;
+      font-size:16px;
+      color:#58707a;
+    }
+    .hint{
+      margin-top:22px;
+      background:#ffffffcc;
+      border:2px dashed #9fcf67;
+      border-radius:22px;
+      padding:16px 18px;
+      font-size:17px;
+      color:#4c6456;
+      text-align:center;
+    }
+    .ground{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      height:88px;
+      background:
+        radial-gradient(circle at 15% -10%, #7fb949 0 55%, transparent 56%),
+        radial-gradient(circle at 45% -10%, #8fc95a 0 52%, transparent 53%),
+        radial-gradient(circle at 72% -6%, #72b341 0 56%, transparent 57%),
+        linear-gradient(180deg, var(--leaf), var(--leaf-dark));
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr;text-align:center}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <small>เทคโนโลยี ป.2</small>
+        <h1>เกมฝึกคิด<br>เชฟน้อย รถไฟ และบ้านบล็อก</h1>
+        <p>เลือกเล่นได้ 3 กิจกรรม แต่ละเกมออกแบบให้เด็ก ป.2 ใช้งานง่าย ตัวอักษรใหญ่ ปุ่มชัด และมีการคิดคะแนนแบบสนุก ๆ</p>
+      </div>
+      <div class="robot-wrap">
+        <svg viewBox="0 0 260 240" aria-hidden="true">
+          <ellipse cx="130" cy="224" rx="76" ry="12" fill="#9fd36b" opacity=".4"/>
+          <path d="M94 48 C94 26 108 14 130 14 C152 14 166 26 166 48 V82 H94 Z" fill="#fff"/>
+          <path d="M112 16 C112 6 120 0 130 0 C140 0 148 6 148 16" fill="none" stroke="#f07f38" stroke-width="10" stroke-linecap="round"/>
+          <rect x="84" y="68" width="92" height="110" rx="40" fill="#fff"/>
+          <rect x="100" y="88" width="60" height="34" rx="18" fill="#dff2ff"/>
+          <circle cx="118" cy="106" r="7" fill="#2e3b4e"/>
+          <circle cx="142" cy="106" r="7" fill="#2e3b4e"/>
+          <path d="M110 136 Q130 148 150 136" fill="none" stroke="#ff8e8e" stroke-width="6" stroke-linecap="round"/>
+          <rect x="94" y="126" width="72" height="54" rx="18" fill="#f7f7f7" stroke="#d5e4ef" stroke-width="4"/>
+          <path d="M94 132 C72 132 60 144 56 164" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M166 132 C188 132 200 144 204 164" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M58 164 L40 152" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M202 164 L220 146" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M112 180 L104 214" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M148 180 L156 214" fill="none" stroke="#c2cfd8" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="40" cy="152" r="12" fill="#f39a35"/>
+          <rect x="208" y="130" width="18" height="34" rx="9" fill="#ff7c5b"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="cards">
+      <a class="card chef" href="chef-game.html">
+        <span class="tag">กิจกรรม 1</span>
+        <div class="icon">
+          <svg viewBox="0 0 90 90" width="72" height="72" aria-hidden="true">
+            <rect x="16" y="30" width="58" height="40" rx="16" fill="#fff"/>
+            <path d="M26 30 C20 12 34 8 42 16 C46 7 59 7 63 18 C72 12 80 20 74 30" fill="#fff" stroke="#f0a63b" stroke-width="3"/>
+            <circle cx="35" cy="46" r="4" fill="#2f4050"/>
+            <circle cx="55" cy="46" r="4" fill="#2f4050"/>
+            <path d="M34 58 Q45 64 56 58" fill="none" stroke="#ff8e8e" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>เชฟน้อยเข้าครัว</h2>
+        <p>ดูภาพขั้นตอน แล้วพิมพ์ตัวเลขลงในกล่องให้เรียงลำดับถูกต้อง</p>
+      </a>
+
+      <a class="card train" href="train-game.html">
+        <span class="tag">กิจกรรม 2</span>
+        <div class="icon">
+          <svg viewBox="0 0 90 90" width="74" height="74" aria-hidden="true">
+            <rect x="10" y="48" width="70" height="16" rx="6" fill="#d76342"/>
+            <rect x="18" y="28" width="30" height="24" rx="6" fill="#f3a236"/>
+            <rect x="46" y="18" width="18" height="34" rx="5" fill="#f2894d"/>
+            <circle cx="24" cy="68" r="8" fill="#31527d"/>
+            <circle cx="48" cy="68" r="8" fill="#31527d"/>
+            <circle cx="68" cy="68" r="8" fill="#31527d"/>
+            <rect x="64" y="40" width="16" height="12" rx="2" fill="#f6da6a"/>
+          </svg>
+        </div>
+        <h2>จัดของขึ้นรถไฟ</h2>
+        <p>ลากบล็อกไปวางบนโบกี้ให้ตรงตามจำนวนหน่วย ผิดกี่ครั้งจะถูกนำไปคิดคะแนน</p>
+      </a>
+
+      <a class="card house" href="house-game.html">
+        <span class="tag">กิจกรรม 3</span>
+        <div class="icon">
+          <svg viewBox="0 0 90 90" width="74" height="74" aria-hidden="true">
+            <path d="M20 38 L45 16 L70 38" fill="#7a5134"/>
+            <rect x="24" y="38" width="42" height="34" rx="4" fill="#dff0ff"/>
+            <rect x="32" y="48" width="10" height="24" fill="#ffd65a"/>
+            <rect x="48" y="46" width="14" height="26" fill="#77c35b"/>
+          </svg>
+        </div>
+        <h2>ก่อสร้างบ้าน</h2>
+        <p>นำบล็อกมาสร้างบ้านให้เสร็จ แล้วเทถังสีเพื่อระบายบ้านตามใจชอบ</p>
+      </a>
+    </section>
+
+    <div class="hint">เริ่มจากเกมที่ 1 แล้วเล่นต่อเนื่องได้เลย หรือจะเลือกเกมใดเกมหนึ่งก่อนก็ได้</div>
+  </main>
+
+  <div class="ground"></div>
+</body>
+</html>

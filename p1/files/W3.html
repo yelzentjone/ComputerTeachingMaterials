@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ใบงาน 1.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Mitr',sans-serif;background:#f0fdf4;min-height:100vh;overflow-x:hidden}
+
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#86efac 0%,#d1fae5 40%,#f0fdf4 100%)}
+
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:14px 12px 100px}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#16a34a,#4ade80);border-radius:22px;padding:14px 18px 12px;margin-bottom:14px;box-shadow:0 6px 20px rgba(22,163,74,.35);text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'🚲';position:absolute;font-size:56px;opacity:.14;left:-4px;bottom:-6px}
+.hdr::after{content:'🚗';position:absolute;font-size:56px;opacity:.14;right:-4px;bottom:-6px}
+.hdr .badge{display:inline-block;background:rgba(255,255,255,.92);color:#15803d;font-size:11px;font-weight:600;padding:2px 12px;border-radius:20px;margin-bottom:5px}
+.hdr h1{font-size:20px;font-weight:600;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.18)}
+.hdr p{font-size:12px;color:rgba(255,255,255,.92);margin-top:2px}
+
+/* VEHICLE SCENE */
+.vscene{background:linear-gradient(180deg,#bfdbfe,#dbeafe);border-radius:20px;padding:14px 12px 0;margin-bottom:14px;position:relative;overflow:hidden}
+.road{height:48px;background:linear-gradient(180deg,#6b7280,#4b5563);border-radius:0 0 16px 16px;position:relative;overflow:hidden;margin-top:4px}
+.road::before{content:'';position:absolute;top:50%;left:0;right:0;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#fbbf24 0,#fbbf24 28px,transparent 28px,transparent 50px)}
+.vscene-inner{display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:0}
+.vlabel{display:inline-block;font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:4px;text-align:center}
+.vlabel.bike{background:#16a34a;color:#fff}
+.vlabel.car{background:#2563eb;color:#fff}
+.vs-circle{width:42px;height:42px;background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;box-shadow:0 4px 12px rgba(239,68,68,.4);animation:pulse 2s ease-in-out infinite;margin-bottom:18px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* PART 1 */
+.section-title{font-size:14px;font-weight:600;color:#15803d;margin-bottom:10px;padding:8px 14px;background:#dcfce7;border-radius:12px;border-left:4px solid #16a34a}
+
+/* COMPARISON TABLE */
+.comp-table{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.09)}
+.comp-head{display:grid;grid-template-columns:1fr 56px 56px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:10px 14px;border-bottom:1.5px solid #bbf7d0}
+.comp-head .ch{font-size:12px;font-weight:600;color:#166534;text-align:center}
+.comp-head .ch:first-child{text-align:left}
+.comp-row{display:grid;grid-template-columns:1fr 56px 56px;padding:10px 14px;border-bottom:0.5px solid #f0fdf4;align-items:center;transition:background .15s}
+.comp-row:last-child{border:none}
+.comp-row:hover{background:#f0fdf4}
+
+/* condition text with icon */
+.cond{display:flex;align-items:center;gap:8px}
+.cond-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;background:#f0fdf4}
+.cond-text{font-size:13px;color:#1a2e1a;line-height:1.3}
+
+/* CIRCLE SELECTOR */
+.circle-sel{width:40px;height:40px;border-radius:50%;border:2.5px solid #d1d5db;background:#f9fafb;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:all .2s;position:relative;overflow:hidden}
+.circle-sel.filled{border-color:transparent}
+.circle-sel .fill-layer{position:absolute;inset:0;border-radius:50%;transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.circle-sel.filled .fill-layer{transform:scale(1)}
+.circle-sel svg{position:relative;z-index:1}
+
+/* after check */
+.circle-sel.correct{border-color:#16a34a!important}
+.circle-sel.wrong{border-color:#dc2626!important}
+.circle-sel .check-mark{display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;font-size:16px;font-weight:700;border-radius:50%}
+.circle-sel.correct .check-mark,.circle-sel.wrong .check-mark{display:flex}
+
+/* INSTR */
+.instr{background:#fff;border:2.5px dashed #4ade80;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#555;line-height:1.65;text-align:center}
+.instr strong{color:#15803d}
+
+/* MAP SECTION */
+.map-card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.09)}
+.map-card .map-top{padding:12px 16px;background:linear-gradient(135deg,#fef3c7,#fde68a);font-size:13px;color:#78350f;line-height:1.7;font-weight:500}
+.map-body{padding:14px}
+.map-svg-wrap{border-radius:14px;overflow:hidden;margin-bottom:12px;background:#e0f2fe}
+
+/* DECISION CHOICES */
+.decision-q{font-size:13px;font-weight:600;color:#1a2e1a;margin-bottom:10px;line-height:1.5}
+.dec-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dec-btn{border:2.5px solid #d1d5db;border-radius:16px;padding:12px 10px;cursor:pointer;background:#fff;text-align:center;transition:all .2s;position:relative}
+.dec-btn:hover{border-color:#4ade80;background:#f0fdf4}
+.dec-btn.chosen{border-color:#16a34a;background:#dcfce7}
+.dec-btn.correct-ans{border-color:#16a34a;background:#dcfce7}
+.dec-btn.wrong-ans{border-color:#dc2626;background:#fee2e2}
+.dec-btn svg{display:block;margin:0 auto 6px}
+.dec-btn h4{font-size:13px;font-weight:600;color:#1a2e1a}
+.dec-btn p{font-size:11px;color:#666;margin-top:2px;line-height:1.4}
+.dec-feedback{margin-top:10px;font-size:13px;padding:10px 14px;border-radius:12px;display:none}
+.dec-feedback.show{display:block;animation:popIn .35s cubic-bezier(.34,1.56,.64,1)}
+.dec-feedback.ok{background:#dcfce7;color:#15803d}
+.dec-feedback.no{background:#fee2e2;color:#991b1b}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;margin-bottom:12px}
+.bchk{flex:2;padding:13px;background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff;font-size:16px;font-weight:600;font-family:'Mitr',sans-serif;border:none;border-radius:18px;cursor:pointer;box-shadow:0 5px 18px rgba(22,163,74,.4);transition:transform .15s}
+.bchk:active{transform:scale(.97)}
+.brst{flex:1;padding:13px;background:#fff;color:#888;font-size:13px;font-weight:500;font-family:'Mitr',sans-serif;border:2px solid #e0e0e0;border-radius:18px;cursor:pointer}
+.brst:active{background:#f5f5f5}
+
+/* RESULT */
+.result{background:#fff;border-radius:20px;padding:18px;text-align:center;display:none;box-shadow:0 6px 24px rgba(0,0,0,.12);margin-bottom:10px}
+.result.show{display:block;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.r-stars{font-size:34px;letter-spacing:6px;margin:6px 0}
+.r-score{font-size:46px;font-weight:600;margin:4px 0}
+.r-msg{font-size:14px;color:#555;line-height:1.6}
+.r-detail{margin-top:10px;font-size:12px;color:#666;background:#f9f9f9;border-radius:10px;padding:10px;line-height:1.8}
+
+.cfp{position:fixed;pointer-events:none;z-index:9999;animation:cff linear forwards}
+@keyframes cff{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(900deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bikeMove{0%{transform:translateX(-10px)}50%{transform:translateX(50px)}100%{transform:translateX(-10px)}}
+@keyframes carMove{0%{transform:translateX(200px)}50%{transform:translateX(80px)}100%{transform:translateX(200px)}}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+</style>
+<style>
+.back-btn{position:fixed;top:12px;left:12px;z-index:9999;background:rgba(255,255,255,.92);border:none;border-radius:14px;padding:7px 14px;font-size:13px;font-family:"Mitr",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);color:#333;text-decoration:none;display:flex;align-items:center;gap:5px;font-weight:500}
+.back-btn:hover{background:#fff}
+</style>
+</head>
+<body>
+<a class="back-btn" href="?page=menu">&#8592; หน้าหลัก</a>
+
+<div class="sky"></div>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="badge">ใบกิจกรรมที่ 1.3</div>
+    <h1>🚲 เปรียบเทียบและตัดสินใจ 🚗</h1>
+    <p>วิทยาการคำนวณ ชั้น ป.1</p>
+  </div>
+
+  <!-- VEHICLE SCENE -->
+  <div class="vscene">
+    <div class="vscene-inner">
+      <!-- BICYCLE -->
+      <div style="text-align:center">
+        <div class="vlabel bike">รถจักรยาน</div><br>
+        <svg width="100" height="70" viewBox="0 0 100 70" style="animation:bikeMove 4s ease-in-out infinite;display:block;margin:0 auto">
+          <!-- frame -->
+          <line x1="28" y1="50" x2="50" y2="22" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="50" y1="22" x2="72" y2="50" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="28" y1="50" x2="50" y2="50" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="50" y1="22" x2="50" y2="38" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+          <!-- fork -->
+          <line x1="50" y1="22" x2="28" y2="35" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+          <!-- handlebar -->
+          <line x1="48" y1="22" x2="56" y2="22" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>
+          <line x1="56" y1="22" x2="56" y2="17" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>
+          <!-- seat -->
+          <line x1="50" y1="38" x2="50" y2="28" stroke="#7f1d1d" stroke-width="2.5"/>
+          <rect x="44" y="26" width="14" height="4" rx="2" fill="#7f1d1d"/>
+          <!-- front wheel -->
+          <g style="transform-origin:28px 50px;animation:wheelSpin .6s linear infinite">
+            <circle cx="28" cy="50" r="18" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+            <line x1="10" y1="50" x2="46" y2="50" stroke="#1e3a5f" stroke-width="1.8"/>
+            <line x1="28" y1="32" x2="28" y2="68" stroke="#1e3a5f" stroke-width="1.8"/>
+            <line x1="15" y1="37" x2="41" y2="63" stroke="#1e3a5f" stroke-width="1.2"/>
+            <line x1="41" y1="37" x2="15" y2="63" stroke="#1e3a5f" stroke-width="1.2"/>
+            <circle cx="28" cy="50" r="4" fill="#374151"/>
+          </g>
+          <!-- rear wheel -->
+          <g style="transform-origin:72px 50px;animation:wheelSpin .6s linear infinite">
+            <circle cx="72" cy="50" r="18" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+            <line x1="54" y1="50" x2="90" y2="50" stroke="#1e3a5f" stroke-width="1.8"/>
+            <line x1="72" y1="32" x2="72" y2="68" stroke="#1e3a5f" stroke-width="1.8"/>
+            <line x1="59" y1="37" x2="85" y2="63" stroke="#1e3a5f" stroke-width="1.2"/>
+            <line x1="85" y1="37" x2="59" y2="63" stroke="#1e3a5f" stroke-width="1.2"/>
+            <circle cx="72" cy="50" r="4" fill="#374151"/>
+          </g>
+          <!-- pedal -->
+          <circle cx="50" cy="50" r="5" fill="#6b7280"/>
+          <line x1="45" y1="50" x2="55" y2="50" stroke="#374151" stroke-width="2.5" stroke-linecap="round" style="transform-origin:50px 50px;animation:wheelSpin .5s linear infinite"/>
+          <!-- rider (simple) -->
+          <circle cx="52" cy="16" r="7" fill="#FFCBA4"/>
+          <rect x="38" y="22" width="16" height="3" rx="1.5" fill="#111" style="transform-origin:52px 16px"/>
+          <line x1="52" y1="23" x2="44" y2="34" stroke="#ff8c42" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="52" y1="23" x2="60" y2="30" stroke="#ff8c42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="vs-circle">VS</div>
+
+      <!-- CAR -->
+      <div style="text-align:center">
+        <div class="vlabel car">รถยนต์</div><br>
+        <svg width="110" height="70" viewBox="0 0 110 70" style="animation:carMove 5s ease-in-out infinite;display:block;margin:0 auto">
+          <!-- shadow -->
+          <ellipse cx="55" cy="64" rx="48" ry="5" fill="rgba(0,0,0,.12)"/>
+          <!-- body lower -->
+          <rect x="6" y="38" width="98" height="22" rx="8" fill="#2563eb"/>
+          <!-- body upper (cabin) -->
+          <path d="M24 38 L32 16 L78 16 L86 38 Z" fill="#3b82f6"/>
+          <!-- windshield -->
+          <path d="M34 38 L40 20 L70 20 L76 38 Z" fill="#bfdbfe" opacity=".85"/>
+          <!-- side windows -->
+          <rect x="28" y="22" width="14" height="14" rx="3" fill="#bfdbfe" opacity=".8"/>
+          <rect x="68" y="22" width="14" height="14" rx="3" fill="#bfdbfe" opacity=".8"/>
+          <!-- headlights -->
+          <rect x="92" y="42" width="10" height="7" rx="3" fill="#fef9c3"/>
+          <rect x="92" y="42" width="10" height="7" rx="3" fill="#fbbf24" opacity=".6" style="animation:pulse 1.2s ease-in-out infinite"/>
+          <rect x="8" y="42" width="10" height="7" rx="3" fill="#fef9c3"/>
+          <!-- door lines -->
+          <line x1="52" y1="38" x2="52" y2="58" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="50" cy="49" r="2" fill="#1d4ed8"/>
+          <circle cx="62" cy="49" r="2" fill="#1d4ed8"/>
+          <!-- front wheel -->
+          <g style="transform-origin:22px 58px;animation:wheelSpin .5s linear infinite">
+            <circle cx="22" cy="58" r="12" fill="#111"/>
+            <circle cx="22" cy="58" r="8" fill="#374151"/>
+            <line x1="10" y1="58" x2="34" y2="58" stroke="#6b7280" stroke-width="1.5"/>
+            <line x1="22" y1="46" x2="22" y2="70" stroke="#6b7280" stroke-width="1.5"/>
+            <circle cx="22" cy="58" r="3" fill="#9ca3af"/>
+          </g>
+          <!-- rear wheel -->
+          <g style="transform-origin:88px 58px;animation:wheelSpin .5s linear infinite">
+            <circle cx="88" cy="58" r="12" fill="#111"/>
+            <circle cx="88" cy="58" r="8" fill="#374151"/>
+            <line x1="76" y1="58" x2="100" y2="58" stroke="#6b7280" stroke-width="1.5"/>
+            <line x1="88" y1="46" x2="88" y2="70" stroke="#6b7280" stroke-width="1.5"/>
+            <circle cx="88" cy="58" r="3" fill="#9ca3af"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="road"></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="section-title">📋 ส่วนที่ 1: วงกลมที่พาหนะที่ตรงกับลักษณะนั้น</div>
+  <div class="instr">แตะวงกลม 🔵 หน้า <strong>รถจักรยาน</strong> หรือ <strong>รถยนต์</strong><br>ถ้าตรงกับลักษณะนั้น (อาจเลือกได้ทั้งคู่)</div>
+
+  <div class="comp-table" id="compTable"></div>
+
+  <!-- PART 2 MAP -->
+  <div class="section-title">🗺️ ส่วนที่ 2: ตัดสินใจเลือกพาหนะ</div>
+  <div class="map-card">
+    <div class="map-top">
+      ครอบครัวของโป้งและก้อยต้องการเดินทางจาก<br>
+      <strong>จ.ระนอง → จ.ระยอง</strong> ระยะทาง ~600 กม.<br>
+      นักเรียนคิดว่าควรเลือกพาหนะใด?
+    </div>
+    <div class="map-body">
+      <!-- MAP SVG -->
+      <div class="map-svg-wrap">
+        <svg width="100%" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- ocean bg -->
+          <rect width="360" height="280" fill="#bae6fd"/>
+          <!-- thailand silhouette simplified -->
+          <path d="M80 20 L120 15 L160 20 L200 18 L230 30 L245 55 L248 90 L240 120 L235 155 L230 180 L220 200 L210 220 L200 240 L190 260 L175 270 L165 265 L158 255 L155 240 L160 220 L165 200 L158 180 L148 165 L140 148 L135 130 L130 110 L128 90 L122 70 L110 55 L95 40 Z" fill="#86efac" stroke="#4ade80" stroke-width="1.5"/>
+          <!-- northern region darker -->
+          <path d="M80 20 L120 15 L160 20 L200 18 L230 30 L245 55 L240 90 L228 90 L215 80 L200 70 L185 60 L170 50 L155 45 L140 40 L125 38 L110 40 L95 40 L80 20Z" fill="#4ade80" opacity=".5"/>
+          <!-- route line -->
+          <path d="M168 232 C164 210 158 185 153 162 C148 138 136 115 128 92 C122 72 118 56 118 48" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7,4" stroke-linecap="round"/>
+          <!-- Ranong marker -->
+          <circle cx="118" cy="48" r="9" fill="#ef4444"/>
+          <circle cx="118" cy="48" r="5" fill="#fff"/>
+          <text x="132" y="46" font-size="11" font-family="Mitr,sans-serif" fill="#991b1b" font-weight="600">ระนอง</text>
+          <!-- Rayong marker -->
+          <circle cx="168" cy="232" r="9" fill="#16a34a"/>
+          <circle cx="168" cy="232" r="5" fill="#fff"/>
+          <text x="182" y="236" font-size="11" font-family="Mitr,sans-serif" fill="#15803d" font-weight="600">ระยอง</text>
+          <!-- distance label -->
+          <rect x="190" y="125" width="90" height="28" rx="8" fill="#fff" opacity=".9"/>
+          <text x="235" y="137" text-anchor="middle" font-size="10" font-family="Mitr,sans-serif" fill="#374151">ระยะทาง</text>
+          <text x="235" y="148" text-anchor="middle" font-size="10" font-family="Mitr,sans-serif" fill="#1d4ed8" font-weight="600">~600 กม.</text>
+          <!-- animated car on route -->
+          <g style="animation:carOnRoute 4s ease-in-out infinite">
+            <rect x="142" y="135" width="16" height="9" rx="3" fill="#2563eb"/>
+            <rect x="145" y="132" width="10" height="6" rx="2" fill="#bfdbfe"/>
+            <circle cx="145" cy="144" r="3" fill="#111"/>
+            <circle cx="155" cy="144" r="3" fill="#111"/>
+          </g>
+          <!-- Bangkok label -->
+          <circle cx="193" cy="168" r="4" fill="#f59e0b"/>
+          <text x="200" y="172" font-size="9" font-family="Mitr,sans-serif" fill="#78350f">กรุงเทพฯ</text>
+        </svg>
+      </div>
+
+      <div class="decision-q">นักเรียนคิดว่าควรเลือกพาหนะใด? เพราะอะไร?</div>
+      <div class="dec-choices" id="decChoices">
+        <!-- rendered by JS -->
+      </div>
+      <div class="dec-feedback" id="decFb"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="bchk" onclick="checkAll()">✅ ตรวจคำตอบ</button>
+    <button class="brst" onclick="resetAll()">🔄 ล้างใหม่</button>
+  </div>
+  <div class="result" id="result"></div>
+</div>
+
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes carOnRoute{0%{transform:translate(0,0)}50%{transform:translate(-12px,-18px)}100%{transform:translate(0,0)}}
+</style>
+
+<script>
+// ── CONDITIONS DATA ──
+// answer: 'bike' | 'car' | 'both'
+var conditions = [
+  {id:'c0', icon:'💪', label:'แข็งแรงกว่า',          answer:'car',  answerBoth:false},
+  {id:'c1', icon:'📦', label:'บรรทุกของได้มากกว่า',   answer:'car',  answerBoth:false},
+  {id:'c2', icon:'👨‍👩‍👧‍👦', label:'เดินทางพร้อมกันหลายคน',answer:'car',  answerBoth:false},
+  {id:'c3', icon:'⛽', label:'ไม่ใช้น้ำมัน',          answer:'bike', answerBoth:false},
+  {id:'c4', icon:'🏁', label:'ถึงจุดหมายเร็วกว่า',    answer:'car',  answerBoth:false},
+];
+
+// user selections: {condId: {bike: bool, car: bool}}
+var selections = {};
+conditions.forEach(function(c){ selections[c.id]={bike:false,car:false}; });
+
+var decChoice = null; // 'bike' | 'car'
+var decLocked = false;
+
+// ── BUILD COMPARISON TABLE ──
+function buildTable(){
+  var t = document.getElementById('compTable');
+  // header
+  var head = document.createElement('div');
+  head.className = 'comp-head';
+  head.innerHTML = '<div class="ch" style="text-align:left">ลักษณะ</div>'
+    +'<div class="ch">🚲<br>จักรยาน</div>'
+    +'<div class="ch">🚗<br>รถยนต์</div>';
+  t.appendChild(head);
+
+  conditions.forEach(function(c){
+    var row = document.createElement('div');
+    row.className = 'comp-row';
+    row.id = 'row_'+c.id;
+
+    // condition
+    var cond = document.createElement('div');
+    cond.className = 'cond';
+    cond.innerHTML = '<div class="cond-icon">'+c.icon+'</div>'
+      +'<div class="cond-text">'+c.label+'</div>';
+    row.appendChild(cond);
+
+    // bike circle
+    row.appendChild(makeCircle(c.id, 'bike', '#dc2626'));
+    // car circle
+    row.appendChild(makeCircle(c.id, 'car', '#2563eb'));
+
+    t.appendChild(row);
+  });
+}
+
+function makeCircle(condId, vehicle, color){
+  var wrap = document.createElement('div');
+  wrap.style.textAlign = 'center';
+
+  var btn = document.createElement('div');
+  btn.className = 'circle-sel';
+  btn.id = 'circ_'+condId+'_'+vehicle;
+
+  var fillLayer = document.createElement('div');
+  fillLayer.className = 'fill-layer';
+  fillLayer.style.background = color;
+  btn.appendChild(fillLayer);
+
+  // mini vehicle SVG
+  var svgStr = vehicle==='bike'
+    ? '<svg width="20" height="16" viewBox="0 0 20 16"><circle cx="4" cy="12" r="4" fill="none" stroke="#888" stroke-width="1.5"/><circle cx="16" cy="12" r="4" fill="none" stroke="#888" stroke-width="1.5"/><line x1="4" y1="12" x2="10" y2="5" stroke="#888" stroke-width="1.5"/><line x1="10" y1="5" x2="16" y2="12" stroke="#888" stroke-width="1.5"/><line x1="4" y1="12" x2="10" y2="12" stroke="#888" stroke-width="1.5"/></svg>'
+    : '<svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="5" width="20" height="7" rx="2" fill="none" stroke="#888" stroke-width="1.5"/><path d="M4 5 L7 1 L15 1 L18 5" fill="none" stroke="#888" stroke-width="1.5"/><circle cx="5" cy="12" r="2.5" fill="#888"/><circle cx="17" cy="12" r="2.5" fill="#888"/></svg>';
+  btn.innerHTML += svgStr;
+
+  // check mark (shown after verify)
+  var cm = document.createElement('div');
+  cm.className = 'check-mark';
+  cm.id = 'cm_'+condId+'_'+vehicle;
+  btn.appendChild(cm);
+
+  btn.onclick = function(){
+    if(btn.classList.contains('correct')||btn.classList.contains('wrong')) return;
+    selections[condId][vehicle] = !selections[condId][vehicle];
+    renderCircle(condId, vehicle, color);
+  };
+  wrap.appendChild(btn);
+  return wrap;
+}
+
+function renderCircle(condId, vehicle, color){
+  var btn = document.getElementById('circ_'+condId+'_'+vehicle);
+  var sel = selections[condId][vehicle];
+  if(sel){
+    btn.classList.add('filled');
+    btn.querySelector('.fill-layer').style.background = color;
+    // update SVG colors to white
+    btn.querySelectorAll('svg line, svg circle, svg path, svg rect').forEach(function(el){
+      if(el.getAttribute('fill')==='none'||!el.getAttribute('fill')){
+        el.setAttribute('stroke','#fff');
+      } else {
+        el.setAttribute('fill','#fff');
+      }
+    });
+  } else {
+    btn.classList.remove('filled');
+    btn.querySelectorAll('svg line, svg circle, svg path, svg rect').forEach(function(el){
+      if(el.getAttribute('stroke')==='#fff') el.setAttribute('stroke','#888');
+      if(el.getAttribute('fill')==='#fff'&&el.tagName!=='svg') el.setAttribute('fill','#888');
+    });
+  }
+}
+
+// ── DECISION SECTION ──
+function buildDecision(){
+  var dc = document.getElementById('decChoices');
+  var opts = [
+    {id:'bike', label:'รถจักรยาน', desc:'สุขภาพดี ประหยัด', svg:'<svg width="60" height="44" viewBox="0 0 60 44"><circle cx="10" cy="34" r="10" fill="none" stroke="#dc2626" stroke-width="2.5"/><circle cx="50" cy="34" r="10" fill="none" stroke="#dc2626" stroke-width="2.5"/><line x1="10" y1="34" x2="28" y2="14" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/><line x1="28" y1="14" x2="50" y2="34" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="34" x2="30" y2="34" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/></svg>'},
+    {id:'car',  label:'รถยนต์',    desc:'เร็วกว่า บรรทุกได้มาก', svg:'<svg width="70" height="44" viewBox="0 0 70 44"><rect x="3" y="20" width="64" height="16" rx="5" fill="#2563eb"/><path d="M14 20 L20 8 L50 8 L56 20Z" fill="#3b82f6"/><path d="M22 20 L26 10 L44 10 L48 20Z" fill="#bfdbfe" opacity=".8"/><circle cx="14" cy="36" r="7" fill="#111"/><circle cx="14" cy="36" r="4" fill="#374151"/><circle cx="56" cy="36" r="7" fill="#111"/><circle cx="56" cy="36" r="4" fill="#374151"/></svg>'},
+  ];
+  opts.forEach(function(opt){
+    var btn = document.createElement('div');
+    btn.className = 'dec-btn';
+    btn.id = 'dec_'+opt.id;
+    btn.innerHTML = opt.svg+'<h4>'+opt.label+'</h4><p>'+opt.desc+'</p>';
+    btn.onclick = function(){
+      if(decLocked) return;
+      decChoice = opt.id;
+      document.querySelectorAll('.dec-btn').forEach(function(b){b.classList.remove('chosen')});
+      btn.classList.add('chosen');
+    };
+    dc.appendChild(btn);
+  });
+}
+
+// ── CHECK ALL ──
+function checkAll(){
+  var pts=0, total=conditions.length+1, details=[];
+
+  // check conditions
+  conditions.forEach(function(c){
+    var bikeSelected = selections[c.id].bike;
+    var carSelected  = selections[c.id].car;
+    var bikeCorrect  = c.answer==='bike'||c.answer==='both';
+    var carCorrect   = c.answer==='car'||c.answer==='both';
+
+    var bCirc = document.getElementById('circ_'+c.id+'_bike');
+    var cCirc = document.getElementById('circ_'+c.id+'_car');
+    var bCM   = document.getElementById('cm_'+c.id+'_bike');
+    var cCM   = document.getElementById('cm_'+c.id+'_car');
+
+    var ok = (bikeSelected===bikeCorrect) && (carSelected===carCorrect);
+    if(ok){ pts++;
+      if(bikeSelected){bCirc.classList.add('correct'); bCM.textContent='✓'; bCM.style.color='#fff';}
+      if(carSelected){cCirc.classList.add('correct'); cCM.textContent='✓'; cCM.style.color='#fff';}
+      if(!bikeSelected&&!carSelected){bCirc.style.opacity='.4'; cCirc.style.opacity='.4';}
+    } else {
+      details.push(c.icon+' '+c.label);
+      if(bikeSelected!==bikeCorrect){
+        if(bikeSelected){ bCirc.classList.add('wrong'); bCM.textContent='✗'; bCM.style.color='#fff'; }
+        else { bCirc.style.opacity='.35'; }
+      }
+      if(carSelected!==carCorrect){
+        if(carSelected){ cCirc.classList.add('wrong'); cCM.textContent='✗'; cCM.style.color='#fff'; }
+        else { cCirc.style.opacity='.35'; }
+      }
+    }
+    // disable further clicks
+    bCirc.onclick=null; bCirc.style.cursor='default';
+    cCirc.onclick=null; cCirc.style.cursor='default';
+  });
+
+  // check decision
+  decLocked = true;
+  var fb = document.getElementById('decFb');
+  if(decChoice==='car'){
+    pts++;
+    document.getElementById('dec_car').classList.add('correct-ans');
+    fb.innerHTML='✅ ถูกต้อง! รถยนต์เหมาะกว่า — ระยะทาง 600 กม. ไกลมาก บรรทุกได้หลายคน และถึงที่หมายได้เร็วกว่า';
+    fb.className='dec-feedback ok show';
+  } else if(decChoice==='bike'){
+    document.getElementById('dec_bike').classList.add('wrong-ans');
+    document.getElementById('dec_car').classList.add('correct-ans');
+    fb.innerHTML='❌ ลองคิดดูนะ — 600 กม. ไกลมาก รถจักรยานจะใช้เวลาหลายวัน รถยนต์เหมาะกว่า';
+    fb.className='dec-feedback no show';
+  } else {
+    fb.innerHTML='⚠️ อย่าลืมเลือกพาหนะด้วยนะ!';
+    fb.className='dec-feedback no show';
+  }
+
+  showResult(pts, total, details);
+}
+
+function showResult(pts, total, details){
+  var perfect = pts>=total;
+  var r = document.getElementById('result');
+  var stars = pts>=total?'⭐⭐⭐':pts>=total-2?'⭐⭐':'⭐';
+  var col   = pts>=total?'#15803d':pts>=total-2?'#b45309':'#dc2626';
+  var msg   = pts>=total
+    ? '🎉 เก่งมากเลย! ตอบถูกทุกข้อ!'
+    : pts>=total-2 ? '👍 ดีมาก! ใกล้แล้ว ลองตรวจดูอีกนะ'
+    : '💡 ลองอ่านข้อมูลอีกครั้ง แล้วลองใหม่นะ';
+  r.innerHTML = '<div class="r-stars">'+stars+'</div>'
+    +'<div class="r-score" style="color:'+col+'">'+pts+'/'+total+'</div>'
+    +'<div class="r-msg">'+msg+'</div>'
+    +(details.length?'<div class="r-detail">ตรวจสอบ:<br>'+details.join('<br>')+'</div>':'');
+  r.className='result show';
+  if(perfect) confetti();
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  conditions.forEach(function(c){
+    selections[c.id]={bike:false,car:false};
+    ['bike','car'].forEach(function(v){
+      var btn=document.getElementById('circ_'+c.id+'_'+v);
+      btn.classList.remove('filled','correct','wrong');
+      btn.style.opacity='';
+      btn.style.cursor='pointer';
+      var cm=document.getElementById('cm_'+c.id+'_'+v);
+      cm.textContent='';
+      btn.querySelectorAll('svg line,svg circle,svg path,svg rect').forEach(function(el){
+        if(el.getAttribute('stroke')==='#fff') el.setAttribute('stroke','#888');
+        if(el.getAttribute('fill')==='#fff'&&el.tagName!=='svg') el.setAttribute('fill','#888');
+      });
+      btn.onclick=function(){
+        if(btn.classList.contains('correct')||btn.classList.contains('wrong'))return;
+        selections[c.id][v]=!selections[c.id][v];
+        var color=v==='bike'?'#dc2626':'#2563eb';
+        renderCircle(c.id,v,color);
+      };
+    });
+  });
+  decChoice=null; decLocked=false;
+  document.querySelectorAll('.dec-btn').forEach(function(b){b.classList.remove('chosen','correct-ans','wrong-ans')});
+  document.getElementById('decFb').className='dec-feedback';
+  document.getElementById('result').className='result';
+  document.getElementById('result').innerHTML='';
+}
+
+function confetti(){
+  var cols=['#22c55e','#f59e0b','#3b82f6','#ec4899','#a855f7','#ef4444'];
+  for(var i=0;i<70;i++){(function(i){setTimeout(function(){
+    var e=document.createElement('div');
+    e.className='cfp';
+    e.style.cssText='left:'+Math.random()*100+'vw;top:0;width:'+(7+Math.random()*9)+'px;height:'+(7+Math.random()*9)+'px;background:'+cols[~~(Math.random()*cols.length)]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(1.5+Math.random()*2)+'s';
+    document.body.appendChild(e);
+    setTimeout(function(){e.remove();},4500);
+  },i*35);})(i);}
+}
+
+buildTable();
+buildDecision();
+</script>
+
+</body>
+</html>

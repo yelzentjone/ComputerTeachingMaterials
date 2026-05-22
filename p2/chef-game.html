@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เชฟน้อยเข้าครัว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#bde4ff;
+      --bg2:#fff5df;
+      --card:#ffffffef;
+      --ink:#314654;
+      --accent:#f29a37;
+      --accent2:#6ec25a;
+      --line:#d7e5ec;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Mitr",sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,var(--bg1),var(--bg2) 68%,#dff2bd 100%);
+      min-height:100vh;
+    }
+    .page{max-width:1000px;margin:0 auto;padding:18px 16px 96px}
+    .back{
+      display:inline-flex;align-items:center;gap:8px;
+      text-decoration:none;color:#2e5873;background:#ffffffd8;
+      padding:10px 14px;border-radius:16px;box-shadow:0 8px 16px rgba(0,0,0,.08)
+    }
+    .hero{
+      margin-top:14px;background:var(--card);border-radius:30px;padding:20px;
+      box-shadow:0 18px 38px rgba(49,70,84,.12);
+      display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;
+    }
+    h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.08;color:#2e7b2c}
+    .sub{font-size:18px;line-height:1.7;margin:0;color:#4d6775}
+    .badge{
+      display:inline-block;background:#fff0d8;color:#ba6e13;padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:10px
+    }
+    .chef-ill{text-align:center}
+    .chef-ill svg{max-width:220px;width:100%;height:auto;animation:bob 3s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .instruction{
+      margin-top:18px;background:#fff;border:3px dashed #f8c578;border-radius:22px;padding:14px 18px;
+      text-align:center;font-size:18px;color:#5d6d76
+    }
+    .games{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+    .card{
+      background:var(--card);border-radius:26px;padding:18px;box-shadow:0 14px 28px rgba(49,70,84,.1)
+    }
+    .card h2{margin:0 0 10px;font-size:26px;color:#e18622}
+    .step-list{display:grid;gap:12px}
+    .step{
+      display:grid;
+      grid-template-columns:84px 1fr 72px;
+      gap:12px;
+      align-items:center;
+      background:#fff9ef;
+      border:2px solid #ffe1b1;
+      border-radius:18px;
+      padding:10px;
+    }
+    .step-art{
+      width:84px;height:84px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #f1ece2;
+    }
+    .step-text{font-size:18px;line-height:1.45}
+    .order-input{
+      width:58px;height:58px;border-radius:18px;border:3px solid #d5e4ec;
+      text-align:center;font-family:"Mitr",sans-serif;font-size:28px;color:#2c546c;
+      outline:none;background:#fff;
+    }
+    .order-input:focus{border-color:#6eb8ff}
+    .result-panel{
+      margin-top:18px;background:#ffffffd8;border-radius:24px;padding:18px;text-align:center;
+      box-shadow:0 14px 28px rgba(49,70,84,.1)
+    }
+    .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+    button{
+      border:none;border-radius:18px;padding:14px 22px;font-family:"Mitr",sans-serif;font-size:20px;cursor:pointer
+    }
+    .check{background:linear-gradient(135deg,#ffb347,#f1892f);color:#fff;box-shadow:0 10px 20px rgba(241,137,47,.28)}
+    .reset{background:#fff;border:2px solid #d9e7ee;color:#58707c}
+    .score{
+      font-size:54px;line-height:1;color:#2e7b2c;margin:8px 0
+    }
+    .message{font-size:20px;color:#4d6775;line-height:1.6}
+    .mini-note{font-size:16px;color:#7a8d97;margin-top:8px}
+    .ok{border-color:#70c45c;background:#f2ffef}
+    .bad{border-color:#ff8f8f;background:#fff1f1}
+    @media (max-width: 860px){
+      .hero,.games{grid-template-columns:1fr}
+      .step{grid-template-columns:72px 1fr 64px}
+      .step-art{width:72px;height:72px}
+      .step-text{font-size:17px}
+      .order-input{width:54px;height:54px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="menu.html">← กลับหน้าเมนู</a>
+
+    <section class="hero">
+      <div>
+        <div class="badge">กิจกรรม 1.1</div>
+        <h1>เชฟน้อยเข้าครัว</h1>
+        <p class="sub">ดูภาพแต่ละขั้นตอน แล้วพิมพ์ตัวเลข <strong>1, 2, 3, 4</strong> ลงในช่องให้ถูกลำดับ เด็ก ป.2 จะได้ฝึกคิดเป็นขั้นตอนแบบง่าย ๆ</p>
+      </div>
+      <div class="chef-ill">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <ellipse cx="110" cy="204" rx="74" ry="10" fill="#9fd36b" opacity=".35"/>
+          <path d="M84 46 C84 24 98 12 110 18 C114 10 128 10 132 20 C144 12 156 24 152 46" fill="#fff" stroke="#f1a340" stroke-width="6"/>
+          <rect x="68" y="44" width="84" height="104" rx="36" fill="#fff"/>
+          <rect x="84" y="62" width="52" height="28" rx="14" fill="#dff3ff"/>
+          <circle cx="98" cy="76" r="6" fill="#30485a"/>
+          <circle cx="122" cy="76" r="6" fill="#30485a"/>
+          <path d="M94 104 Q110 116 126 104" fill="none" stroke="#ff8e8e" stroke-width="5" stroke-linecap="round"/>
+          <rect x="80" y="108" width="60" height="40" rx="18" fill="#f6fbff" stroke="#d8e7ee" stroke-width="4"/>
+          <path d="M68 118 L40 148" stroke="#d0dbe2" stroke-width="10" stroke-linecap="round"/>
+          <path d="M152 118 L180 144" stroke="#d0dbe2" stroke-width="10" stroke-linecap="round"/>
+          <path d="M96 146 L88 188" stroke="#d0dbe2" stroke-width="10" stroke-linecap="round"/>
+          <path d="M124 146 L132 188" stroke="#d0dbe2" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="40" cy="150" r="14" fill="#f6a63c"/>
+          <rect x="170" y="130" width="20" height="30" rx="10" fill="#ff7f62"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="instruction">พิมพ์หมายเลขลงกล่องให้ถูกต้อง แล้วกดตรวจคำตอบ คะแนนเต็ม 8 คะแนน</div>
+
+    <section class="games">
+      <article class="card" data-group="sandwich">
+        <h2>ทำแซนด์วิช</h2>
+        <div class="step-list">
+          <div class="step" data-answer="2">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="18" y="34" width="48" height="22" rx="8" fill="#ffd37d"/>
+                <rect x="18" y="30" width="48" height="10" rx="5" fill="#ffe8b2"/>
+                <path d="M20 38 H64" stroke="#7cc95e" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="36" cy="42" r="4" fill="#ef6a6a"/>
+                <circle cx="52" cy="44" r="4" fill="#ef6a6a"/>
+              </svg>
+            </div>
+            <div class="step-text">วางผักบนขนมปัง</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="4">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="18" y="30" width="48" height="26" rx="8" fill="#ffd37d"/>
+                <path d="M30 24 L54 62" stroke="#68432b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M54 24 L30 62" stroke="#68432b" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="step-text">ตัดแซนด์วิชเป็นสองชิ้น</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="1">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="20" y="26" width="44" height="32" rx="6" fill="#fff1d5" stroke="#efcf96" stroke-width="3"/>
+                <path d="M28 38 C38 30 46 48 56 36" fill="none" stroke="#ffe06b" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="step-text">ทาไส้ลงบนขนมปัง</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="3">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="18" y="26" width="48" height="16" rx="7" fill="#fff0ca"/>
+                <rect x="18" y="42" width="48" height="16" rx="7" fill="#ffd37d"/>
+              </svg>
+            </div>
+            <div class="step-text">นำขนมปังอีกแผ่นมาประกบ</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="beanball">
+        <h2>ทำลูกชุบ</h2>
+        <div class="step-list">
+          <div class="step" data-answer="3">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <path d="M26 54 C22 38 34 26 44 26 C54 26 62 36 58 50 C54 66 30 68 26 54Z" fill="#ff8ca0"/>
+                <rect x="40" y="18" width="4" height="16" rx="2" fill="#8a5a34"/>
+                <path d="M44 20 C48 16 54 18 56 24" fill="none" stroke="#7acb63" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="step-text">ปั้นเป็นรูปผลไม้</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="4">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <circle cx="42" cy="42" r="18" fill="#ff90a6"/>
+                <rect x="40" y="22" width="4" height="16" rx="2" fill="#8a5a34"/>
+                <rect x="18" y="54" width="10" height="12" rx="3" fill="#ffd55e"/>
+                <rect x="30" y="54" width="10" height="12" rx="3" fill="#7bc45d"/>
+                <rect x="54" y="54" width="10" height="12" rx="3" fill="#7ebcff"/>
+              </svg>
+            </div>
+            <div class="step-text">ระบายสีลูกชุบ</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="1">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="18" y="34" width="48" height="26" rx="8" fill="#c6b08a"/>
+                <circle cx="34" cy="46" r="12" fill="#f4d66d"/>
+                <circle cx="48" cy="48" r="12" fill="#f0cb58"/>
+              </svg>
+            </div>
+            <div class="step-text">นำถั่วไปปั่นให้ละเอียด</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="step" data-answer="2">
+            <div class="step-art">
+              <svg viewBox="0 0 84 84" width="68" height="68">
+                <rect x="16" y="42" width="52" height="18" rx="8" fill="#f5c94a"/>
+                <path d="M20 42 H64" stroke="#f29a37" stroke-width="7" stroke-linecap="round"/>
+                <path d="M34 34 L50 34" stroke="#7f5536" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="step-text">กวนถั่วให้ปั้นได้</div>
+            <input class="order-input" inputmode="numeric" maxlength="1">
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="buttons">
+      <button class="check" id="checkBtn">ตรวจคำตอบ</button>
+      <button class="reset" id="resetBtn">ล้างคำตอบ</button>
+    </div>
+
+    <section class="result-panel">
+      <div id="stars" style="font-size:38px">☆☆☆</div>
+      <div class="score" id="scoreText">0 / 8</div>
+      <div class="message" id="messageText">พิมพ์ตัวเลขให้ครบทุกช่องก่อน แล้วค่อยตรวจคำตอบ</div>
+      <div class="mini-note" id="detailText">เกมนี้เน้นการเรียงลำดับขั้นตอน</div>
+    </section>
+  </main>
+
+  <script>
+    const inputs = [...document.querySelectorAll('.order-input')];
+    const steps = [...document.querySelectorAll('.step')];
+    const scoreText = document.getElementById('scoreText');
+    const messageText = document.getElementById('messageText');
+    const detailText = document.getElementById('detailText');
+    const stars = document.getElementById('stars');
+
+    inputs.forEach((input) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^1-4]/g, '').slice(0, 1);
+      });
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let correct = 0;
+      let empty = 0;
+      steps.forEach((step) => {
+        const input = step.querySelector('input');
+        const answer = step.dataset.answer;
+        step.classList.remove('ok', 'bad');
+        if (!input.value) {
+          empty += 1;
+          return;
+        }
+        if (input.value === answer) {
+          correct += 1;
+          step.classList.add('ok');
+        } else {
+          step.classList.add('bad');
+        }
+      });
+
+      scoreText.textContent = `${correct} / 8`;
+      if (correct === 8) {
+        stars.textContent = '★★★';
+        messageText.textContent = 'เก่งมาก เรียงลำดับได้ถูกทุกข้อ';
+        detailText.textContent = 'เชฟน้อยพร้อมเข้าครัวแล้ว';
+      } else if (correct >= 5) {
+        stars.textContent = '★★☆';
+        messageText.textContent = 'ดีมาก เหลืออีกนิดเดียว';
+        detailText.textContent = empty ? `ยังมีช่องว่าง ${empty} ช่อง` : 'ลองดูขั้นตอนที่ไฮไลต์สีแดงอีกครั้ง';
+      } else {
+        stars.textContent = '★☆☆';
+        messageText.textContent = 'ลองคิดทีละขั้นตอน แล้วตรวจใหม่อีกครั้ง';
+        detailText.textContent = empty ? `ยังมีช่องว่าง ${empty} ช่อง` : 'เริ่มจากคิดว่าอะไรต้องทำก่อนเสมอ';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      inputs.forEach((input) => input.value = '');
+      steps.forEach((step) => step.classList.remove('ok', 'bad'));
+      stars.textContent = '☆☆☆';
+      scoreText.textContent = '0 / 8';
+      messageText.textContent = 'พิมพ์ตัวเลขให้ครบทุกช่องก่อน แล้วค่อยตรวจคำตอบ';
+      detailText.textContent = 'เกมนี้เน้นการเรียงลำดับขั้นตอน';
+    });
+  </script>
+</body>
+</html>

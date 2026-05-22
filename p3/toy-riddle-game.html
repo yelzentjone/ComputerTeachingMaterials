@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ปริศนาของเล่น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#304858;
+      --green:#377f39;
+      --card:#fffffff0;
+      --line:#d7e4ec;
+      --blue:#4d88e6;
+      --orange:#f0a03a;
+      --yellow:#fff6c0;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Mitr",sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#c8eaff 0%, #f8fbff 58%, #dff0c6 100%);
+      min-height:100vh;
+    }
+    .page{max-width:1080px;margin:0 auto;padding:18px 16px 90px}
+    .back{
+      display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#2e5873;background:#ffffffdb;
+      padding:10px 14px;border-radius:16px;box-shadow:0 8px 16px rgba(0,0,0,.08)
+    }
+    .hero,.panel{
+      background:var(--card);
+      border-radius:28px;
+      box-shadow:0 16px 34px rgba(48,72,88,.12);
+    }
+    .hero{margin-top:14px;padding:20px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center}
+    .badge{display:inline-block;background:#e2f0ff;color:#2f6ea2;padding:6px 14px;border-radius:999px;font-size:14px}
+    h1{margin:10px 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.05;color:var(--green)}
+    .hero p{margin:0;font-size:18px;line-height:1.7;color:#52707d}
+    .hero-art{text-align:center}
+    .hero-art svg{max-width:260px;width:100%;height:auto}
+    .panel{margin-top:18px;padding:18px}
+    .panel h2{margin:0 0 8px;font-size:28px;color:#3d7fe3}
+    .desc{margin:0 0 14px;font-size:17px;color:#5b717d;line-height:1.65}
+    .stage{
+      display:grid;
+      grid-template-columns:1fr 280px;
+      gap:18px;
+      align-items:start;
+    }
+    .grid{
+      background:#fff9d9;
+      border:3px solid #e6db92;
+      border-radius:24px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+    }
+    .cell,.sumcell{
+      min-height:92px;
+      background:#fffbe8;
+      border:2px solid #cfdfeb;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-size:20px;
+      text-align:center;
+      padding:6px;
+    }
+    .sumcell{background:#f6ffe9;color:#2e7f34;font-weight:600}
+    .inputs{
+      display:grid;
+      gap:12px;
+    }
+    .ibox{
+      background:#fff;
+      border:2px solid var(--line);
+      border-radius:20px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:72px 1fr 80px;
+      align-items:center;
+      gap:12px;
+    }
+    .ibox input{
+      width:72px;
+      height:56px;
+      border-radius:16px;
+      border:3px solid var(--line);
+      font-family:"Mitr",sans-serif;
+      font-size:28px;
+      text-align:center;
+      color:#2c5570;
+    }
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    button{
+      border:none;border-radius:18px;padding:13px 22px;font-family:"Mitr",sans-serif;font-size:20px;cursor:pointer
+    }
+    .check{background:linear-gradient(135deg,#4d88e6,#316fd4);color:#fff}
+    .reset{background:#fff;border:2px solid var(--line);color:#5b717d}
+    .result{
+      margin-top:16px;background:#ffffffdb;border-radius:24px;padding:18px;text-align:center;font-size:20px;color:#56707c;line-height:1.7
+    }
+    .score{font-size:50px;line-height:1;color:#2e7f34;margin:8px 0}
+    .toy{width:64px;height:54px}
+    @media (max-width: 900px){
+      .hero,.stage{grid-template-columns:1fr;text-align:center}
+      .ibox{grid-template-columns:64px 1fr 72px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="menu.html">← กลับหน้าเมนู</a>
+
+    <section class="hero">
+      <div>
+        <div class="badge">กิจกรรม 1.2</div>
+        <h1>ปริศนาของเล่น</h1>
+        <p>ดูผลรวมในแต่ละแถวและคอลัมน์ แล้วหาค่าของเรือ เครื่องบิน รถยนต์ และรถจักรยานยนต์จากหลักคิดเชิงตรรกะ</p>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 260 220" aria-hidden="true">
+          <text x="128" y="120" text-anchor="middle" font-size="108" font-family="Mitr" fill="#4d88e6">?</text>
+          <circle cx="128" cy="100" r="72" fill="none" stroke="#f0a03a" stroke-width="10" opacity=".22"></circle>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ด่านที่ 1 ตารางยานพาหนะ</h2>
+      <p class="desc">จงหาค่าของยานพาหนะแต่ละชนิดจากผลรวมของรูปในตาราง</p>
+      <div class="stage">
+        <div class="grid" id="grid1"></div>
+        <div class="inputs">
+          <div class="ibox">
+            <div id="iconBoat1"></div>
+            <div>เรือมีค่า</div>
+            <input id="boat1" inputmode="numeric" maxlength="2">
+          </div>
+          <div class="ibox">
+            <div id="iconPlane1"></div>
+            <div>เครื่องบินมีค่า</div>
+            <input id="plane1" inputmode="numeric" maxlength="2">
+          </div>
+          <div class="ibox">
+            <div id="iconCar1"></div>
+            <div>รถยนต์มีค่า</div>
+            <input id="car1" inputmode="numeric" maxlength="2">
+          </div>
+          <div class="ibox">
+            <div id="iconBike1"></div>
+            <div>รถจักรยานยนต์มีค่า</div>
+            <input id="bike1" inputmode="numeric" maxlength="2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ด่านที่ 2 ตารางยานพาหนะอีกชุด</h2>
+      <p class="desc">ใช้วิธีคิดแบบเดียวกันอีกครั้ง แล้วลองดูว่าครั้งนี้ค่าของรถยนต์กับเครื่องบินเปลี่ยนไปหรือไม่</p>
+      <div class="stage">
+        <div class="grid" id="grid2"></div>
+        <div class="inputs">
+          <div class="ibox">
+            <div id="iconBoat2"></div>
+            <div>เรือมีค่า</div>
+            <input id="boat2" inputmode="numeric" maxlength="2">
+          </div>
+          <div class="ibox">
+            <div id="iconPlane2"></div>
+            <div>เครื่องบินมีค่า</div>
+            <input id="plane2" inputmode="numeric" maxlength="2">
+          </div>
+          <div class="ibox">
+            <div id="iconCar2"></div>
+            <div>รถยนต์มีค่า</div>
+            <input id="car2" inputmode="numeric" maxlength="2">
+          </div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="check" id="checkBtn">ตรวจคำตอบ</button>
+        <button class="reset" id="resetBtn">ล้างคำตอบ</button>
+      </div>
+
+      <div class="result">
+        <div id="stars" style="font-size:36px">☆☆☆</div>
+        <div class="score" id="scoreText">0 / 7</div>
+        <div id="messageText">พิมพ์คำตอบของทุกช่อง แล้วกดตรวจคำตอบ</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function boatIcon() {
+      return `<svg class="toy" viewBox="0 0 90 70" aria-hidden="true"><path d="M10 46 H74 L68 58 H18 Z" fill="#5a83d8"></path><rect x="24" y="20" width="34" height="24" rx="8" fill="#dff0ff"></rect><circle cx="28" cy="48" r="4" fill="#fff"></circle></svg>`;
+    }
+    function planeIcon() {
+      return `<svg class="toy" viewBox="0 0 90 70" aria-hidden="true"><path d="M10 40 L54 26 L70 18 L74 24 L60 34 L74 42 L70 48 L54 42 L22 48 Z" fill="#f0c623"></path></svg>`;
+    }
+    function carIcon() {
+      return `<svg class="toy" viewBox="0 0 90 70" aria-hidden="true"><rect x="18" y="30" width="46" height="20" rx="10" fill="#df554d"></rect><path d="M28 30 L38 22 H54 L62 30 Z" fill="#f27a72"></path><circle cx="30" cy="52" r="7" fill="#334a59"></circle><circle cx="58" cy="52" r="7" fill="#334a59"></circle></svg>`;
+    }
+    function bikeIcon() {
+      return `<svg class="toy" viewBox="0 0 90 70" aria-hidden="true"><rect x="22" y="26" width="24" height="28" rx="8" fill="#5cae4b"></rect><rect x="36" y="18" width="12" height="14" rx="4" fill="#ffdb55"></rect><circle cx="34" cy="56" r="7" fill="#334a59"></circle><circle cx="54" cy="56" r="7" fill="#334a59"></circle></svg>`;
+    }
+
+    const stage1Rows = [
+      ['boat', 'plane', 'car', 9],
+      ['boat', 'boat', 'boat', 9],
+      ['bike', 'plane', 'plane', 13]
+    ];
+    const stage1Cols = [11, 11, 9];
+
+    const stage2Rows = [
+      ['boat', 'plane', 'plane', 12],
+      ['boat', 'boat', 'plane', 9],
+      ['car', 'boat', 'car', 10]
+    ];
+    const stage2Cols = [8, 9, 14];
+
+    const answers = {
+      boat1: 3, plane1: 4, car1: 2, bike1: 5,
+      boat2: 2, plane2: 5, car2: 4
+    };
+
+    const iconMap = { boat: boatIcon, plane: planeIcon, car: carIcon, bike: bikeIcon };
+
+    function buildGrid(elId, rows, cols) {
+      const grid = document.getElementById(elId);
+      rows.forEach((row) => {
+        row.slice(0, 3).forEach((item) => {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.innerHTML = iconMap[item]();
+          grid.appendChild(cell);
+        });
+        const sum = document.createElement('div');
+        sum.className = 'sumcell';
+        sum.textContent = `→ ${row[3]}`;
+        grid.appendChild(sum);
+      });
+
+      cols.forEach((col) => {
+        const sum = document.createElement('div');
+        sum.className = 'sumcell';
+        sum.textContent = `↓ ${col}`;
+        grid.appendChild(sum);
+      });
+      const blank = document.createElement('div');
+      blank.className = 'sumcell';
+      blank.textContent = 'รวม';
+      grid.appendChild(blank);
+    }
+
+    buildGrid('grid1', stage1Rows, stage1Cols);
+    buildGrid('grid2', stage2Rows, stage2Cols);
+
+    document.getElementById('iconBoat1').innerHTML = boatIcon();
+    document.getElementById('iconPlane1').innerHTML = planeIcon();
+    document.getElementById('iconCar1').innerHTML = carIcon();
+    document.getElementById('iconBike1').innerHTML = bikeIcon();
+    document.getElementById('iconBoat2').innerHTML = boatIcon();
+    document.getElementById('iconPlane2').innerHTML = planeIcon();
+    document.getElementById('iconCar2').innerHTML = carIcon();
+
+    Object.keys(answers).forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 2);
+      });
+    });
+
+    function readNumber(id) {
+      const value = document.getElementById(id).value.trim();
+      if (!value) return null;
+      const parsed = Number.parseInt(value, 10);
+      return Number.isNaN(parsed) ? null : parsed;
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let score = 0;
+      Object.entries(answers).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (readNumber(id) === value) {
+          score += 1;
+          input.style.borderColor = '#6bc55b';
+          input.style.background = '#f1ffef';
+        } else {
+          input.style.borderColor = '#f47f7f';
+          input.style.background = '#fff2f2';
+        }
+      });
+
+      document.getElementById('scoreText').textContent = `${score} / 7`;
+      if (score === 7) {
+        document.getElementById('stars').textContent = '★★★';
+        document.getElementById('messageText').textContent = 'ยอดเยี่ยม แก้ปริศนาของเล่นได้ครบทุกค่า';
+      } else if (score >= 5) {
+        document.getElementById('stars').textContent = '★★☆';
+        document.getElementById('messageText').textContent = 'ดีมาก ลองแทนค่าลงในแถวและคอลัมน์ที่ยังไม่ตรงอีกครั้ง';
+      } else {
+        document.getElementById('stars').textContent = '★☆☆';
+        document.getElementById('messageText').textContent = 'เริ่มจากแถวที่มีรูปซ้ำกันมากที่สุด จะช่วยหาค่าได้ง่ายขึ้น';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.keys(answers).forEach((id) => {
+        const input = document.getElementById(id);
+        input.value = '';
+        input.style.borderColor = '#d7e4ec';
+        input.style.background = '#fff';
+      });
+      document.getElementById('stars').textContent = '☆☆☆';
+      document.getElementById('scoreText').textContent = '0 / 7';
+      document.getElementById('messageText').textContent = 'พิมพ์คำตอบของทุกช่อง แล้วกดตรวจคำตอบ';
+    });
+  </script>
+</body>
+</html>

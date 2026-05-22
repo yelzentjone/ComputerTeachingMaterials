@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.3 | สื่อการสอนครูเยล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(180deg, #e4f8e6 0%, #f6fff4 100%);
+      --card: rgba(255,255,255,0.94);
+      --line: rgba(44,135,57,0.12);
+      --ink: #214027;
+      --muted: #55725a;
+      --accent: #36a24f;
+      --shadow: 0 20px 52px rgba(33,64,39,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Mitr", sans-serif; color: var(--ink); background: var(--bg); }
+    .page { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .hero, .section { background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); }
+    .hero { padding: 24px; margin-bottom: 20px; }
+    .section { padding: 22px; margin-bottom: 18px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 15px; }
+    h1 { margin: 12px 0 6px; font-size: clamp(32px, 5vw, 48px); }
+    h2 { margin: 0 0 14px; font-size: 24px; }
+    .hero p, .item p { margin: 0; color: var(--muted); line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .item:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(33,64,39,0.12); }
+    .label { display: inline-block; margin-bottom: 8px; padding: 5px 10px; border-radius: 999px; background: #ecfaf0; color: var(--accent); font-size: 13px; }
+    .item h3 { margin: 0 0 6px; font-size: 21px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <a class="back" href="../index.html">← กลับหน้าแรก</a>
+      <h1>สื่อการสอน ป.3</h1>
+      <p>รวมเกม เมนูบทเรียน และเอกสารประกอบของชั้น ป.3 ให้เข้าถึงได้สะดวกผ่านหน้าเดียว</p>
+    </section>
+
+    <section class="section">
+      <h2>เมนูหลักและเกม</h2>
+      <div class="grid">
+        <a class="item" href="menu.html">
+          <span class="label">เมนูหลัก</span>
+          <h3>หน้าเมนู ป.3</h3>
+          <p>เข้าสู่หน้าเมนูต้นฉบับของบทเรียน ป.3</p>
+        </a>
+        <a class="item" href="detective-game.html">
+          <span class="label">Game</span>
+          <h3>Detective Game</h3>
+          <p>เกมฝึกการคิดและการสังเกต</p>
+        </a>
+        <a class="item" href="donut-party-game.html">
+          <span class="label">Game</span>
+          <h3>Donut Party Game</h3>
+          <p>เกมกิจกรรมประกอบบทเรียน</p>
+        </a>
+        <a class="item" href="toy-riddle-game.html">
+          <span class="label">Game</span>
+          <h3>Toy Riddle Game</h3>
+          <p>เกมปริศนาและการเรียนรู้แบบโต้ตอบ</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>เอกสารประกอบ</h2>
+      <div class="grid">
+        <a class="item" href="CS-P3-0.pdf">
+          <span class="label">PDF</span>
+          <h3>CS-P3-0</h3>
+          <p>เอกสารบทเรียน ป.3 ชุดที่ 1</p>
+        </a>
+        <a class="item" href="CS-P3-1.pdf">
+          <span class="label">PDF</span>
+          <h3>CS-P3-1</h3>
+          <p>เอกสารบทเรียน ป.3 ชุดที่ 2</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

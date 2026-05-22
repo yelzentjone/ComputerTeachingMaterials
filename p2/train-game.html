@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดของขึ้นรถไฟ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#bfe6ff;
+      --bg2:#f9fdff;
+      --ink:#304858;
+      --card:#ffffffef;
+      --track:#74553a;
+      --car:#5ba8db;
+      --car-top:#fffaf2;
+      --ok:#72c85b;
+      --bad:#ff7e7e;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Mitr",sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,var(--bg1),var(--bg2) 58%,#dff1c9 100%);
+      min-height:100vh;
+    }
+    .page{max-width:1040px;margin:0 auto;padding:18px 16px 96px}
+    .back{
+      display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#2e5873;
+      background:#ffffffdb;padding:10px 14px;border-radius:16px;box-shadow:0 8px 16px rgba(0,0,0,.08)
+    }
+    .hero{
+      margin-top:14px;background:var(--card);border-radius:30px;padding:20px;
+      box-shadow:0 18px 38px rgba(48,72,88,.12)
+    }
+    .hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+    .badge{display:inline-block;background:#e8f4ff;color:#336fa8;padding:6px 14px;border-radius:999px;font-size:14px}
+    h1{margin:10px 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.08;color:#2f7d32}
+    .sub{margin:0;font-size:18px;line-height:1.7;color:#52707d}
+    .train-hero{text-align:center}
+    .train-hero svg{max-width:300px;width:100%;height:auto}
+    .rules{
+      margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+    }
+    .rule{
+      background:#fffdf8;border:2px solid #e6eef2;border-radius:20px;padding:14px;text-align:center;font-size:17px
+    }
+    .play-area{
+      margin-top:18px;display:grid;grid-template-columns:320px 1fr;gap:18px
+    }
+    .card{
+      background:var(--card);border-radius:24px;padding:18px;box-shadow:0 14px 28px rgba(48,72,88,.1)
+    }
+    .card h2{margin:0 0 10px;font-size:25px;color:#2f7d32}
+    .inventory{
+      display:grid;gap:12px
+    }
+    .block{
+      border:none;border-radius:18px;padding:12px 14px;font-family:"Mitr",sans-serif;font-size:22px;
+      cursor:grab;display:flex;align-items:center;justify-content:center;color:#4a3a27;font-weight:600;
+      box-shadow:0 8px 18px rgba(0,0,0,.08)
+    }
+    .block.small{background:#b8e986;height:56px}
+    .block.medium{background:#ffd47a;height:56px}
+    .block.large{background:#f4a3c6;height:56px}
+    .block.used{opacity:.35;cursor:not-allowed}
+    .block.selected{outline:4px solid #31527d;transform:translateY(-2px)}
+    .hint{font-size:16px;line-height:1.6;color:#6c818c}
+    .yard{position:relative}
+    .train{
+      display:grid;
+      grid-template-columns:190px repeat(3,1fr);
+      gap:12px;
+      align-items:end;
+      margin-top:10px;
+    }
+    .engine{
+      padding-bottom:16px;
+    }
+    .wagon{
+      background:linear-gradient(180deg,#fffefb,#f8f2e9);
+      border:4px solid #966642;
+      border-radius:18px;
+      min-height:250px;
+      padding:14px 10px 62px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .wagon::after{
+      content:"";
+      position:absolute;left:12px;right:12px;bottom:34px;height:16px;background:var(--car);border-radius:10px;
+    }
+    .wheels{
+      position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:space-evenly
+    }
+    .wheel{width:28px;height:28px;border-radius:50%;background:#31527d;border:6px solid #1f2a3a}
+    .wagon h3{margin:0;font-size:22px;color:#3f5a6a;text-align:center}
+    .wagon-target{font-size:18px;text-align:center;color:#6f7e87}
+    .dropzone{
+      flex:1;
+      border:3px dashed #cedee7;
+      border-radius:16px;
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-height:124px;
+      background:#fcfeff;
+    }
+    .dropzone.over{border-color:#70b9ff;background:#eef8ff}
+    .wagon-block{
+      border-radius:14px;
+      text-align:center;
+      font-size:22px;
+      padding:8px 10px;
+      color:#4a3a27;
+      font-weight:600;
+    }
+    .smallFill{background:#b8e986}
+    .mediumFill{background:#ffd47a}
+    .largeFill{background:#f4a3c6}
+    .sum{font-size:20px;text-align:center;font-weight:600}
+    .sum.good{color:#2f9f34}
+    .sum.bad{color:#d45858}
+    .status{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .stat{
+      background:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.06)
+    }
+    .stat .num{font-size:34px;line-height:1;color:#2f7d32;margin-bottom:4px}
+    .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+    button.action{
+      border:none;border-radius:18px;padding:14px 22px;font-family:"Mitr",sans-serif;font-size:20px;cursor:pointer
+    }
+    .check{background:linear-gradient(135deg,#70c25e,#48a63b);color:#fff}
+    .reset{background:#fff;border:2px solid #d9e7ee;color:#58707c}
+    .success{margin-top:14px;font-size:20px;text-align:center;color:#53717d;line-height:1.7}
+    @media (max-width: 920px){
+      .hero-top,.play-area{grid-template-columns:1fr}
+      .rules,.status{grid-template-columns:1fr}
+      .train{grid-template-columns:1fr}
+      .engine{order:-1;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="menu.html">← กลับหน้าเมนู</a>
+
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge">กิจกรรม 1.2</div>
+          <h1>จัดของขึ้นรถไฟ</h1>
+          <p class="sub">ลากบล็อกขนาด 1 หน่วย, 2 หน่วย และ 3 หน่วย ไปใส่โบกี้ให้ครบ <strong>โบกี้ละ 4 หน่วย</strong> ถ้าวางเกินหรือวางผิดจะนับเป็นจำนวนครั้งที่ผิด</p>
+        </div>
+        <div class="train-hero">
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <rect x="20" y="98" width="138" height="26" rx="8" fill="#cf643d"/>
+            <rect x="38" y="58" width="74" height="44" rx="10" fill="#e89b34"/>
+            <rect x="108" y="42" width="38" height="56" rx="10" fill="#cf643d"/>
+            <rect x="114" y="54" width="24" height="22" rx="4" fill="#dff2ff"/>
+            <circle cx="54" cy="130" r="18" fill="#2d5381"/>
+            <circle cx="102" cy="130" r="18" fill="#2d5381"/>
+            <circle cx="144" cy="130" r="18" fill="#2d5381"/>
+            <rect x="176" y="94" width="42" height="28" rx="6" fill="#f7f0e4" stroke="#8c5d3c" stroke-width="4"/>
+            <rect x="228" y="94" width="42" height="28" rx="6" fill="#f7f0e4" stroke="#8c5d3c" stroke-width="4"/>
+            <rect x="280" y="94" width="32" height="28" rx="6" fill="#f7f0e4" stroke="#8c5d3c" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="rules">
+        <div class="rule">ใช้บล็อกทั้งหมด <strong>6 ชิ้น</strong></div>
+        <div class="rule">แต่ละโบกี้ต้องรวมกัน <strong>4 หน่วย</strong></div>
+        <div class="rule">คะแนน = 100 - ผิดครั้งละ <strong>10 คะแนน</strong></div>
+      </div>
+    </section>
+
+    <section class="play-area">
+      <article class="card">
+        <h2>คลังบล็อก</h2>
+        <div class="inventory" id="inventory">
+          <button class="block small" draggable="true" data-id="b1" data-size="1">บล็อก 1 หน่วย</button>
+          <button class="block small" draggable="true" data-id="b2" data-size="1">บล็อก 1 หน่วย</button>
+          <button class="block medium" draggable="true" data-id="b3" data-size="2">บล็อก 2 หน่วย</button>
+          <button class="block medium" draggable="true" data-id="b4" data-size="2">บล็อก 2 หน่วย</button>
+          <button class="block large" draggable="true" data-id="b5" data-size="3">บล็อก 3 หน่วย</button>
+          <button class="block large" draggable="true" data-id="b6" data-size="3">บล็อก 3 หน่วย</button>
+        </div>
+        <p class="hint">เป้าหมายที่ทำได้คือ 1+3 หรือ 2+2 ในแต่ละโบกี้ ลองคิดก่อนลากจะช่วยลดจำนวนครั้งที่ผิด</p>
+      </article>
+
+      <article class="card yard">
+        <h2>ลานจัดของ</h2>
+        <div class="train">
+          <div class="engine">
+            <svg viewBox="0 0 200 220" width="100%" aria-hidden="true">
+              <rect x="16" y="112" width="144" height="34" rx="10" fill="#cf643d"/>
+              <rect x="32" y="64" width="76" height="50" rx="12" fill="#e89b34"/>
+              <rect x="104" y="46" width="40" height="68" rx="12" fill="#cf643d"/>
+              <rect x="112" y="58" width="24" height="24" rx="4" fill="#dff2ff"/>
+              <rect x="44" y="48" width="18" height="18" rx="4" fill="#f1c84a"/>
+              <rect x="48" y="28" width="10" height="24" rx="3" fill="#8d6e63"/>
+              <circle cx="52" cy="160" r="22" fill="#2d5381"/>
+              <circle cx="104" cy="160" r="22" fill="#2d5381"/>
+              <circle cx="148" cy="160" r="22" fill="#2d5381"/>
+            </svg>
+          </div>
+
+          <div class="wagon" data-wagon="1">
+            <h3>โบกี้ 1</h3>
+            <div class="wagon-target">เป้าหมาย 4 หน่วย</div>
+            <div class="dropzone" data-zone="1"></div>
+            <div class="sum" id="sum1">รวม 0 / 4</div>
+            <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+          </div>
+
+          <div class="wagon" data-wagon="2">
+            <h3>โบกี้ 2</h3>
+            <div class="wagon-target">เป้าหมาย 4 หน่วย</div>
+            <div class="dropzone" data-zone="2"></div>
+            <div class="sum" id="sum2">รวม 0 / 4</div>
+            <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+          </div>
+
+          <div class="wagon" data-wagon="3">
+            <h3>โบกี้ 3</h3>
+            <div class="wagon-target">เป้าหมาย 4 หน่วย</div>
+            <div class="dropzone" data-zone="3"></div>
+            <div class="sum" id="sum3">รวม 0 / 4</div>
+            <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+          </div>
+        </div>
+
+        <div class="status">
+          <div class="stat"><div class="num" id="wrongCount">0</div>ครั้งที่วางผิด</div>
+          <div class="stat"><div class="num" id="scoreCount">100</div>คะแนนปัจจุบัน</div>
+          <div class="stat"><div class="num" id="doneCount">0</div>โบกี้ที่จัดเสร็จ</div>
+        </div>
+
+        <div class="buttons">
+          <button class="action check" id="checkBtn">ตรวจคำตอบ</button>
+          <button class="action reset" id="resetBtn">เริ่มใหม่</button>
+        </div>
+
+        <div class="success" id="message">ลากบล็อกจากคลังด้านซ้ายมาวางในโบกี้ แต่ละโบกี้ต้องได้ 4 หน่วยพอดี</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const blocks = [...document.querySelectorAll('.block')];
+    const zones = [...document.querySelectorAll('.dropzone')];
+    const state = { 1: [], 2: [], 3: [] };
+    let draggedId = null;
+    let selectedId = null;
+    let wrong = 0;
+
+    function updateStats() {
+      let done = 0;
+      [1,2,3].forEach((key) => {
+        const sum = state[key].reduce((acc, item) => acc + item.size, 0);
+        const sumEl = document.getElementById(`sum${key}`);
+        sumEl.textContent = `รวม ${sum} / 4`;
+        sumEl.className = 'sum ' + (sum === 4 ? 'good' : 'bad');
+        if (sum === 4) done += 1;
+      });
+      document.getElementById('wrongCount').textContent = wrong;
+      document.getElementById('scoreCount').textContent = Math.max(0, 100 - wrong * 10);
+      document.getElementById('doneCount').textContent = done;
+    }
+
+    function markBlockUsed(id, used) {
+      const block = document.querySelector(`.block[data-id="${id}"]`);
+      block.classList.toggle('used', used);
+      block.classList.remove('selected');
+      block.disabled = used;
+      block.draggable = !used;
+      if (used && selectedId === id) selectedId = null;
+    }
+
+    function selectBlock(id) {
+      const block = document.querySelector(`.block[data-id="${id}"]`);
+      if (!block || block.classList.contains('used')) return;
+      selectedId = selectedId === id ? null : id;
+      blocks.forEach((item) => item.classList.remove('selected'));
+      if (selectedId) {
+        block.classList.add('selected');
+        document.getElementById('message').textContent = `เลือกบล็อก ${block.dataset.size} หน่วยแล้ว แตะโบกี้ที่ต้องการได้เลย`;
+      } else {
+        document.getElementById('message').textContent = 'ยกเลิกการเลือกบล็อกแล้ว';
+      }
+    }
+
+    function placeBlock(blockId, zoneId) {
+      if (!blockId) return;
+      const block = document.querySelector(`.block[data-id="${blockId}"]`);
+      if (!block || block.classList.contains('used')) return;
+      const size = Number(block.dataset.size);
+      const currentSum = state[zoneId].reduce((acc, item) => acc + item.size, 0);
+
+      if (currentSum + size > 4) {
+        wrong += 1;
+        updateStats();
+        document.getElementById('message').textContent = `วางเกิน 4 หน่วยในโบกี้ ${zoneId} นับเป็น 1 ครั้งที่ผิด`;
+        selectedId = null;
+        blocks.forEach((item) => item.classList.remove('selected'));
+        draggedId = null;
+        return;
+      }
+
+      state[zoneId].push({ id: blockId, size });
+      markBlockUsed(blockId, true);
+      renderZones();
+      updateStats();
+      document.getElementById('message').textContent = `วางบล็อกลงโบกี้ ${zoneId} แล้ว`;
+      selectedId = null;
+      blocks.forEach((item) => item.classList.remove('selected'));
+      draggedId = null;
+    }
+
+    function buildWagonBlock(item, zoneId) {
+      const div = document.createElement('div');
+      div.className = `wagon-block ${item.size === 1 ? 'smallFill' : item.size === 2 ? 'mediumFill' : 'largeFill'}`;
+      div.innerHTML = `บล็อก ${item.size} หน่วย <button type="button" style="margin-left:8px;border:none;background:transparent;font-family:Mitr,sans-serif;font-size:18px;cursor:pointer;color:#7b4d2a">↺</button>`;
+      div.querySelector('button').addEventListener('click', () => {
+        state[zoneId] = state[zoneId].filter((entry) => entry.id !== item.id);
+        markBlockUsed(item.id, false);
+        renderZones();
+        updateStats();
+        document.getElementById('message').textContent = 'นำบล็อกกลับไปคลังแล้ว ลองจัดใหม่ได้';
+      });
+      return div;
+    }
+
+    function renderZones() {
+      zones.forEach((zone) => {
+        const zoneId = zone.dataset.zone;
+        zone.innerHTML = '';
+        state[zoneId].forEach((item) => zone.appendChild(buildWagonBlock(item, zoneId)));
+      });
+    }
+
+    blocks.forEach((block) => {
+      block.addEventListener('dragstart', () => {
+        if (block.classList.contains('used')) return;
+        draggedId = block.dataset.id;
+      });
+      block.addEventListener('click', () => {
+        selectBlock(block.dataset.id);
+      });
+    });
+
+    zones.forEach((zone) => {
+      zone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        zone.classList.add('over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        zone.classList.remove('over');
+        placeBlock(draggedId, zone.dataset.zone);
+      });
+      zone.addEventListener('click', () => {
+        placeBlock(selectedId, zone.dataset.zone);
+      });
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const allCorrect = [1,2,3].every((key) => state[key].reduce((acc, item) => acc + item.size, 0) === 4);
+      const usedAll = [...blocks].every((block) => block.classList.contains('used'));
+      if (allCorrect && usedAll) {
+        const score = Math.max(0, 100 - wrong * 10);
+        document.getElementById('message').textContent = `เก่งมาก จัดของครบทุกโบกี้แล้ว ได้ ${score} คะแนน จากการผิด ${wrong} ครั้ง`;
+      } else {
+        wrong += 1;
+        updateStats();
+        document.getElementById('message').textContent = 'ยังจัดไม่ครบทุกโบกี้หรือใช้บล็อกไม่ครบ ลองตรวจอีกครั้ง';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state[1] = [];
+      state[2] = [];
+      state[3] = [];
+      wrong = 0;
+      selectedId = null;
+      draggedId = null;
+      blocks.forEach((block) => markBlockUsed(block.dataset.id, false));
+      blocks.forEach((block) => block.classList.remove('selected'));
+      renderZones();
+      updateStats();
+      document.getElementById('message').textContent = 'เริ่มใหม่แล้ว ลองจัดแบบ 1+3 หรือ 2+2 ในแต่ละโบกี้';
+    });
+
+    updateStats();
+  </script>
+</body>
+</html>
